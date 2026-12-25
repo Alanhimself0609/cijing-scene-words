@@ -24,7 +24,7 @@
 
 > 首图 / 封面：手机端 3 张核心界面横排（首页极简输入 + 真实生成的「健身与备考日常」全景图 + 同场景 2×2 词卡墙），2340×1320：
 
-![封面：首页 + 真实生成场景 + 词卡墙](preview/submission/00-cover.png)
+![封面：首页 + 真实生成场景 + 词卡墙](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/00-cover.png)
 
 ---
 
@@ -52,19 +52,19 @@
 
 > 截图 1 · 首页极简入口 + 创建页（主题自动识别、画风与出词数）。`[确认出图张数条可按需补拍]`
 
-![首页 · 手机 390×844](preview/submission/390/01-home-fold.png)
+![首页 · 手机 390×844](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/390/01-home-fold.png)
 
-![创建页 · 手机 390×844](preview/submission/390/04-create-fold.png)
+![创建页 · 手机 390×844](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/390/04-create-fold.png)
 
 > 截图 2 · 真实生成的全景场景图（16 热点）+ 单词卡视图 + 图卡墙双义：
 
-![场景全景 · 健身与备考日常 390×844](preview/submission/390/08-scene-fold.png)
+![场景全景 · 健身与备考日常 390×844](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/390/08-scene-fold.png)
 
-![单词卡 · 2×2 图集分张 390×844](preview/submission/390/08-cards-fold.png)
+![单词卡 · 2×2 图集分张 390×844](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/390/08-cards-fold.png)
 
-![图卡墙 · 场景义 × 延伸义 390×844](preview/submission/390/09-wall-fold.png)
+![图卡墙 · 场景义 × 延伸义 390×844](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/390/09-wall-fold.png)
 
-![场景全景 · 桌面 1440×900](preview/submission/1440/08-scene-hover.png)
+![场景全景 · 桌面 1440×900](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/1440/08-scene-hover.png)
 
 ### 2. 词库丰富、来源正确，专为大学生备考打造
 
@@ -76,9 +76,9 @@
 
 > 截图 3 · 手机端词库页（四级/六级/考研/雅思四类切换 + 搜索）与词条双义详情（音标、义项、页尾来源）：
 
-![词库页 · 手机 390×844](preview/submission/390/02-wordbank.png)
+![词库页 · 手机 390×844](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/390/02-wordbank.png)
 
-![单词详情 · 手机 390×844](preview/submission/390/03-word-detail.png)
+![单词详情 · 手机 390×844](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/390/03-word-detail.png)
 
 ### 3. 4 套可选固定画风 + 纯 BYOK 开源项目
 
@@ -89,11 +89,11 @@
 
 > 截图 4 · 创建页 4 套可选固定画风实图卡片：
 
-![创建页 · 4 套画风卡](preview/submission/390/04-styles.png)
+![创建页 · 4 套画风卡](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/390/04-styles.png)
 
 > 截图 5 · AI 接口 BYOK 配置页（服务商预设 + 高级管理中的三项能力与按能力降级）：
 
-![AI 接口 · 手机 390×844](preview/submission/390/05-settings-ai.png)
+![AI 接口 · 手机 390×844](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/390/05-settings-ai.png)
 
 ---
 
@@ -120,23 +120,23 @@
 | ② 场景学习页重构 | [share.traecontent.cn/0W01F0OQE8KC2Z](https://share.traecontent.cn/share/0W01F0OQE8KC2Z?enter_from=pc) | 把「看完图就结束」改成可学的场景页：全景图 + 单词卡 + 双义词条 + 图集分张，并约定两条硬规矩——只保真实数据库词、不回写假数据；同时逐项列出当时的实测残留（行数、热点、加载态） |
 | ③ 线上 504 修复 + 首页旗舰改版 | [share.traecontent.cn/DHDCN-7O.TH9E_](https://share.traecontent.cn/share/DHDCN-7O.TH9E_?enter_from=pc) | 线上实测 `504` 后定位到「理解 + 例句补全」串行：把理解瘦身到 2–5 秒、例句补全拆成 5 词一批并行并移入后台任务；顺带做了动态主题标签，`test:byok` 15/15、`tsc` 与 `build` 全绿，随后把首页重构成大开本图鉴版式 |
 
-![会话①：六份文档设计（2,612 行）](preview/submission/trae/11-trae-session-docs.png)
+![会话①：六份文档设计（2,612 行）](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/trae/11-trae-session-docs.png)
 
-![会话②：场景学习页重构与真实场景预览](preview/submission/trae/12-trae-session-scene.png)
+![会话②：场景学习页重构与真实场景预览](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/trae/12-trae-session-scene.png)
 
-![会话③：504 修复、15 项单测与首页旗舰改版](preview/submission/trae/13-trae-session-504.png)
+![会话③：504 修复、15 项单测与首页旗舰改版](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/trae/13-trae-session-504.png)
 
 **原始会话窗口截图（同一批会话的运行界面，右侧为当时的任务清单）**
 
-![原始会话窗口三合一（自上而下：文档设计 / 修 5 个问题并部署 / 词数与图集阶段）](preview/submission/trae/24-trae-chat-combined.png)
+![原始会话窗口三合一（自上而下：文档设计 / 修 5 个问题并部署 / 词数与图集阶段）](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/trae/24-trae-chat-combined.png)
 
 上图为三张窗口截图的竖排合成版；如预览器逐张加载慢，可直接用这张。单张原图如下：
 
-![原始窗口①：六份文档设计（15m 34s，界面中列出六份文档概览与自检修掉的 5 处矛盾）](preview/submission/trae/21-trae-chat-docs.png)
+![原始窗口①：六份文档设计（15m 34s，界面中列出六份文档概览与自检修掉的 5 处矛盾）](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/trae/21-trae-chat-docs.png)
 
-![原始窗口②：修复 5 个问题并部署上线（含部署 ID、源码包体积与线上验收步骤）](preview/submission/trae/22-trae-chat-deploy-fix.png)
+![原始窗口②：修复 5 个问题并部署上线（含部署 ID、源码包体积与线上验收步骤）](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/trae/22-trae-chat-deploy-fix.png)
 
-![原始窗口③：词数 10–20、2×2 图集与词库 everyday 过滤这一轮的现场结论](preview/submission/trae/23-trae-chat-dynamic-words.png)
+![原始窗口③：词数 10–20、2×2 图集与词库 everyday 过滤这一轮的现场结论](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/trae/23-trae-chat-dynamic-words.png)
 
 ---
 
