@@ -1,4 +1,4 @@
-> **新用户额度说明**：TRAE 社区（Discourse）对新用户限制「每帖最多 5 个媒体 + 2 个链接」。本文件是**按额度精简的发帖版**：正文只保留 **5 张图**（请上传本地文件，插在标注处）与 **2 个链接**（在线体验、代码仓库）。
+> **新用户额度说明**：TRAE 社区（Discourse）对新用户限制「每帖最多 5 个媒体 + 2 个链接」。本文件是**按额度精简的发帖版**：正文只保留 **5 张图（已内嵌直链，粘贴后会自动显示）** 与 **2 个可点链接**（在线体验、抖音视频）；仓库与三条会话地址用代码样式给出，不占链接额度。
 
 ---
 
@@ -17,7 +17,7 @@
 
 > **图 M1（封面）**：手机端 3 张核心界面横排（首页极简输入 + 真实生成的「健身与备考日常」全景图 + 同场景 2×2 词卡墙），2340×1320。
 
-![封面：首页 + 真实生成场景 + 词卡墙](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/post/M1-cover.png)
+![封面：首页 + 真实生成场景 + 词卡墙](https://cdn.jsdelivr.net/gh/Alanhimself0609/cijing-scene-words@main/preview/submission/post/M1-cover.png)
 
 ---
 
@@ -41,11 +41,11 @@
 
 > **图 M2**：首页极简入口 + 创建页（主题自动识别、画风与出词数）。
 
-![首页 + 创建页](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/post/M2-home-create.png)
+![首页 + 创建页](https://cdn.jsdelivr.net/gh/Alanhimself0609/cijing-scene-words@main/preview/submission/post/M2-home-create.png)
 
 > **图 M3**：真实生成的「健身与备考日常」全景（16 热点）+ 2×2 单词卡 + 图卡墙双义。
 
-![场景全景 + 单词卡 + 图卡墙](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/post/M3-scene-cards-wall.png)
+![场景全景 + 单词卡 + 图卡墙](https://cdn.jsdelivr.net/gh/Alanhimself0609/cijing-scene-words@main/preview/submission/post/M3-scene-cards-wall.png)
 
 ### 2. 词库丰富、来源正确，专为大学生备考打造
 
@@ -60,7 +60,7 @@
 
 > **图 M4**：创建页 4 套画风实图卡 + AI 接口 BYOK 配置页（服务商预设、三项能力与按能力降级）。
 
-![4 套画风 + AI 接口页](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/post/M4-styles-ai.png)
+![4 套画风 + AI 接口页](https://cdn.jsdelivr.net/gh/Alanhimself0609/cijing-scene-words@main/preview/submission/post/M4-styles-ai.png)
 
 ---
 
@@ -83,7 +83,7 @@
 
 > **图 M5**：三张 TRAE 原始会话窗口竖排合成（上：六份文档设计；中：修 5 个问题并部署；下：词数 10–20 与 2×2 图集这一轮）。
 
-![三段 TRAE 协作会话窗口](https://raw.githubusercontent.com/Alanhimself0609/cijing-scene-words/main/preview/submission/post/M5-trae-sessions.png)
+![三段 TRAE 协作会话窗口](https://cdn.jsdelivr.net/gh/Alanhimself0609/cijing-scene-words@main/preview/submission/post/M5-trae-sessions.png)
 
 ---
 
