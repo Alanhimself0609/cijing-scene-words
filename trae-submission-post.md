@@ -17,7 +17,7 @@
 | **作品名称**             | 词境 · Scene Words（场景式单词速记）                                                                                                                                                                                                                                 |
 | **报名赛道**             | 学习科研                                                                                                                                                                                                                                                   |
 | **在线体验地址**           | [https://37roubig994aje31xlu.traesite.cn](https://37roubig994aje31xlu.traesite.cn)（手机浏览器打开体验最佳，电脑端同样适配）                                                                                                                                                   |
-| **演示视频（推荐 60–90 秒）** | `[待粘贴：B站 / 抖音 / 飞书 / 社区直传演示视频链接]`                                                                                                                                                                                                                         |
+| **演示视频（推荐 60–90 秒）** |  https\://v.douyin.com/gxSznpTAKvk/                                                                                                                                                                                                                                                  |
 | **开源代码仓库（可选）**       | [github.com/Alanhimself0609/cijing-scene-words](https://github.com/Alanhimself0609/cijing-scene-words)（公开仓库，含完整前后端、六份设计文档与 11,370 词快照）                                                                                                                                  |
 | **评委体验指引（重要）**       | **① 免 Key 立刻体验**：直接点开顶部「词库」，即可检索、学习、标记 **11,370 词**（四级/六级/考研/雅思四类考试词库 + 本地复习）。<br>**② 30 秒体验完整 AI 生图**：进入「我的 → AI 接口」，支持智谱 AI / 阿里云百炼 / 火山方舟 / 硅基流动等（如智谱推荐稳定组合 `glm-4-air` + `cogview-4` + `glm-4v-plus`，生成整套场景约 0.25 元；也可用免费版 `glm-4-flash` + `cogview-3-flash` + `glm-4v-flash`）。 |
 
@@ -125,6 +125,18 @@
 ![会话②：场景学习页重构与真实场景预览](preview/submission/trae/12-trae-session-scene.png)
 
 ![会话③：504 修复、15 项单测与首页旗舰改版](preview/submission/trae/13-trae-session-504.png)
+
+**原始会话窗口截图（同一批会话的运行界面，右侧为当时的任务清单）**
+
+![原始会话窗口三合一（自上而下：文档设计 / 修 5 个问题并部署 / 词数与图集阶段）](preview/submission/trae/24-trae-chat-combined.png)
+
+上图为三张窗口截图的竖排合成版；如预览器逐张加载慢，可直接用这张。单张原图如下：
+
+![原始窗口①：六份文档设计（15m 34s，界面中列出六份文档概览与自检修掉的 5 处矛盾）](preview/submission/trae/21-trae-chat-docs.png)
+
+![原始窗口②：修复 5 个问题并部署上线（含部署 ID、源码包体积与线上验收步骤）](preview/submission/trae/22-trae-chat-deploy-fix.png)
+
+![原始窗口③：词数 10–20、2×2 图集与词库 everyday 过滤这一轮的现场结论](preview/submission/trae/23-trae-chat-dynamic-words.png)
 
 ---
 
