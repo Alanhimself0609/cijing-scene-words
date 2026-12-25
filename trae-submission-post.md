@@ -18,7 +18,7 @@
 | **报名赛道**             | 学习科研                                                                                                                                                                                                                                                   |
 | **在线体验地址**           | [https://37roubig994aje31xlu.traesite.cn](https://37roubig994aje31xlu.traesite.cn)（手机浏览器打开体验最佳，电脑端同样适配）                                                                                                                                                   |
 | **演示视频（推荐 60–90 秒）** | `[待粘贴：B站 / 抖音 / 飞书 / 社区直传演示视频链接]`                                                                                                                                                                                                                         |
-| **开源代码仓库（可选）**       | `[待粘贴：GitHub / Gitee 仓库地址，暂不公开可删此行]`                                                                                                                                                                                                                      |
+| **开源代码仓库（可选）**       | [github.com/Alanhimself0609/cijing-scene-words](https://github.com/Alanhimself0609/cijing-scene-words)（公开仓库，含完整前后端、六份设计文档与 11,370 词快照）                                                                                                                                  |
 | **评委体验指引（重要）**       | **① 免 Key 立刻体验**：直接点开顶部「词库」，即可检索、学习、标记 **11,370 词**（四级/六级/考研/雅思四类考试词库 + 本地复习）。<br>**② 30 秒体验完整 AI 生图**：进入「我的 → AI 接口」，支持智谱 AI / 阿里云百炼 / 火山方舟 / 硅基流动等（如智谱推荐稳定组合 `glm-4-air` + `cogview-4` + `glm-4v-plus`，生成整套场景约 0.25 元；也可用免费版 `glm-4-flash` + `cogview-3-flash` + `glm-4v-flash`）。 |
 
 
