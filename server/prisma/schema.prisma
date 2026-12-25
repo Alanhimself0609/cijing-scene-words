@@ -1,0 +1,280 @@
+// 词境词库 · Prisma Schema
+// 设计原则：对外字段名一旦被 API/前端引用即锁定；来源与许可必须可追溯；
+// 所有「没有合法来源」的数据一律留空（null），不做推断填充。
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// 商业授权状态：生产环境只允许 approved
+enum CommercialStatus {
+  approved
+  pending
+  restricted
+}
+
+/// 词条审核状态
+enum ReviewStatus {
+  pending
+  approved
+  rejected
+}
+
+/// 考试标签来源
+enum TagSource {
+  ecdict // ECDICT 的大纲标注（候选级，未核验真题）
+  frequency_rule // 本项目的词频规则（自有规则，非官方词表）
+  manual // 人工核验
+}
+
+/// 义项类型
+enum SenseType {
+  literal // 本义
+  extended // 引申义
+  figurative // 比喻义
+  technical // 学科/技术义
+}
+
+/// 数据来源（许可台账）
+model DataSource {
+  id               String           @id
+  name             String           @map("name")
+  repoUrl          String           @map("repo_url")
+  version          String
+  license          String
+  licenseUrl       String?          @map("license_url")
+  originalAuthor   String           @map("original_author")
+  dataOrigin       String           @map("data_origin")
+  commercialStatus CommercialStatus @map("commercial_status")
+  attribution      String
+  fieldsUsed       String[]         @map("fields_used")
+  importedAt       DateTime         @default(now()) @map("imported_at")
+  notes            String?
+
+  words      Word[]
+  senses     WordSense[]
+  forms      WordForm[]
+  examTags   WordExamTag[]
+  sceneNotes SceneCategory[]
+
+  @@map("data_sources")
+}
+
+/// 单词主表
+model Word {
+  id              String       @id @default(cuid())
+  word            String // 原始拼写（保留大小写，如 China）
+  lemma           String       @unique // 规范化拼写（小写、去空白）
+  phoneticUk      String?      @map("phonetic_uk")
+  phoneticUs      String?      @map("phonetic_us")
+  frequency       Int? // 词频位次，越小越高频
+  frequencySource String?      @map("frequency_source") // 'frq' | 'bnc'
+  difficulty      Int? // 1–5，由词频位次分档
+  posList         String[]     @map("pos_list")
+  transRaw        String?      @map("trans_raw") // ECDICT 原始中文释义（审计用）
+  defRaw          String?      @map("def_raw") // ECDICT 原始英文释义
+  sourceId        String       @map("source_id")
+  reviewStatus    ReviewStatus @default(pending) @map("review_status")
+  createdAt       DateTime     @default(now()) @map("created_at")
+  updatedAt       DateTime     @updatedAt @map("updated_at")
+
+  source     DataSource           @relation(fields: [sourceId], references: [id])
+  senses     WordSense[]
+  form       WordForm?
+  examTags   WordExamTag[]
+  sceneLinks WordSceneRelation[]
+  records    LearningRecord[]
+
+  @@index([frequency])
+  @@index([reviewStatus])
+  @@map("words")
+}
+
+/// 义项（多义词在这里拆分，同一个单词的不同含义可独立学习）
+model WordSense {
+  id           String     @id @default(cuid())
+  wordId       String     @map("word_id")
+  pos          String // 标准化词性：n / v / adj / adv / prep / conj / pron / num / int / phr
+  definitionEn String?    @map("definition_en")
+  glossZh      String?    @map("gloss_zh") // 中文教学释义
+  senseType    SenseType  @default(literal) @map("sense_type")
+  senseRank    Int        @map("sense_rank")
+  relations    Json? // { synonyms, antonyms, hypernyms, hyponyms, similar }
+  synsetId     String?    @map("synset_id")
+  lexFile      String?    @map("lex_file")
+  examples     Json?
+  sourceId     String     @map("source_id")
+  createdAt    DateTime   @default(now()) @map("created_at")
+
+  word       Word               @relation(fields: [wordId], references: [id], onDelete: Cascade)
+  source     DataSource         @relation(fields: [sourceId], references: [id])
+  sceneLinks WordSceneRelation[]
+  records    LearningRecord[]
+
+  @@unique([wordId, synsetId])
+  @@index([wordId, senseRank])
+  @@map("word_senses")
+}
+
+/// 词形变化（ECDICT exchange 字段解析）
+model WordForm {
+  id                String   @id @default(cuid())
+  wordId            String   @unique @map("word_id")
+  past              String?
+  pastParticiple    String?  @map("past_participle")
+  presentParticiple String?  @map("present_participle")
+  thirdPerson       String?  @map("third_person")
+  plural            String?
+  comparative       String?
+  superlative       String?
+  other             Json? // 其余变化（如 alternate forms）
+  sourceId          String   @map("source_id")
+  createdAt         DateTime @default(now()) @map("created_at")
+
+  word   Word       @relation(fields: [wordId], references: [id], onDelete: Cascade)
+  source DataSource @relation(fields: [sourceId], references: [id])
+
+  @@map("word_forms")
+}
+
+/// 考试类别
+model ExamCategory {
+  id               String  @id
+  slug             String  @unique
+  nameZh           String  @map("name_zh")
+  nameEn           String  @map("name_en")
+  level            Int
+  hasVerifiedList  Boolean @default(false) @map("has_verified_list")
+  hasRealFrequency Boolean @default(false) @map("has_real_frequency")
+  note             String?
+
+  tags WordExamTag[]
+
+  @@map("exam_categories")
+}
+
+/// 单词 × 考试标签（区分「候选标签 / 正式核验 / 真题频率」三类数据）
+model WordExamTag {
+  id             String    @id @default(cuid())
+  wordId         String    @map("word_id")
+  examId         String    @map("exam_id")
+  tagSource      TagSource @map("tag_source")
+  verified       Boolean   @default(false)
+  examFrequency  Int?      @map("exam_frequency") // 真题频次：无真实数据时为空
+  frequencyScope String?   @map("frequency_scope") // 统计范围说明
+  sourceId       String    @map("source_id")
+  createdAt      DateTime  @default(now()) @map("created_at")
+
+  word   Word         @relation(fields: [wordId], references: [id], onDelete: Cascade)
+  exam   ExamCategory @relation(fields: [examId], references: [id], onDelete: Cascade)
+  source DataSource   @relation(fields: [sourceId], references: [id])
+
+  @@unique([wordId, examId, tagSource])
+  @@index([examId, verified])
+  @@map("word_exam_tags")
+}
+
+/// 场景分类（30 个初始场景）
+model SceneCategory {
+  id          String   @id
+  slug        String   @unique
+  nameZh      String   @map("name_zh")
+  nameEn      String   @map("name_en")
+  groupSlug   String   @map("group_slug")
+  groupNameZh String   @map("group_name_zh")
+  keywords    String[]
+  description String
+  sortOrder   Int      @default(0) @map("sort_order")
+  sourceId    String?  @map("source_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  source DataSource?           @relation(fields: [sourceId], references: [id])
+  words  WordSceneRelation[]
+  logs   RecommendationLog[]
+
+  @@map("scene_categories")
+}
+
+/// 单词 × 场景关联（人工按真实语义策展，可跨场景复用）
+model WordSceneRelation {
+  id            String   @id @default(cuid())
+  wordId        String   @map("word_id")
+  senseId       String?  @map("sense_id") // 该场景用的是哪个义项
+  sceneId       String   @map("scene_id")
+  relevance     Int // 场景相关性 0–100（人工策展）
+  visualScore   Int      @map("visual_score") // 可视化程度 0–100
+  drawable      String? // 适合绘制的对象或动作
+  weight        Float    @default(1) // 推荐权重（默认 1，人工可调）
+  curatedNote   String?  @map("curated_note")
+  // 场景释义：与词条通用释义分开存，避免污染单词在其他场景/列表里的释义
+  curatedGlossZh    String? @map("curated_gloss_zh") // 人工核定的场景中文释义（没有就留空）
+  glossSource       String? @map("gloss_source") // 该场景释义的依据来源
+  glossReviewStatus String  @default("unreviewed") @map("gloss_review_status") // unreviewed / curated / pending
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  word  Word          @relation(fields: [wordId], references: [id], onDelete: Cascade)
+  sense WordSense?    @relation(fields: [senseId], references: [id], onDelete: SetNull)
+  scene SceneCategory @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+
+  @@unique([wordId, sceneId])
+  @@index([sceneId, relevance])
+  @@map("word_scene_relations")
+}
+
+/// 学习记录（预留用户维度；同一单词不同义项独立记录）
+model LearningRecord {
+  id          String   @id @default(cuid())
+  userKey     String   @map("user_key") // 匿名设备标识（未来可绑 userId）
+  wordId      String   @map("word_id")
+  senseKey    String   @default("") @map("sense_key") // 义项标识；整词为 ""
+  senseId     String?  @map("sense_id")
+  stage       Int      @default(0) // 0–3，与网页端 sn.progress 对齐
+  status      String   @default("learning") // learning | mastered
+  reviews     Int      @default(0)
+  lastRatedAt DateTime? @map("last_rated_at")
+  dueAt       DateTime? @map("due_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  word  Word       @relation(fields: [wordId], references: [id], onDelete: Cascade)
+  sense WordSense? @relation(fields: [senseId], references: [id], onDelete: SetNull)
+
+  @@unique([userKey, wordId, senseKey])
+  @@index([userKey, stage])
+  @@map("learning_records")
+}
+
+/// 推荐审计（用于「避免短期重复推荐」与可追溯）
+model RecommendationLog {
+  id        String   @id @default(cuid())
+  userKey   String   @map("user_key")
+  sceneId   String   @map("scene_id")
+  examSlugs String[] @map("exam_slugs")
+  wordIds   String[] @map("word_ids")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  scene SceneCategory @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+
+  @@index([userKey, sceneId, createdAt])
+  @@map("recommendation_logs")
+}
+
+/// 场景导入缺口快照（每次重导都留一份，便于对照）
+model SceneImportReport {
+  id            String   @id @default(cuid())
+  sceneSlug     String   @map("scene_slug")
+  curatedCount  Int      @map("curated_count")
+  insertedCount Int      @map("inserted_count")
+  missingCount  Int      @map("missing_count")
+  coverage      String
+  gaps          Json
+  importedAt    DateTime @default(now()) @map("imported_at")
+
+  @@index([sceneSlug, importedAt])
+  @@map("scene_import_reports")
+}

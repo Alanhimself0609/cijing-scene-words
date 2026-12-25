@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>S2 Bugfix · 三个 Bug 的专项修复报告</title>
+<style>
+  :root{
+    --paper:#f7f4ee; --card:#fffdf8; --ink:#1f1d1a; --ink2:#6b655d; --ink3:#8a8279;
+    --line:#e6e0d6; --line-strong:#d8d0c2; --accent:#9e4c28; --accent-soft:#f3e4d9;
+    --forest:#3e5c48; --danger:#a63b2b;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font:15px/1.78 -apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:64px 26px 110px}
+  .mono,code{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace}
+  .mono{font-size:12px;color:var(--ink2)}
+  .kicker{font:11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
+  h1{font:600 38px/1.22 Georgia,"Songti SC",serif;letter-spacing:-.01em;margin:16px 0 14px}
+  .lede{max-width:640px;color:var(--ink2);font-size:15.5px;margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  .meta span{font:11.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink3);letter-spacing:.04em}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:44px 0 0;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong)}
+  .stat{padding:24px 18px 22px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font:600 34px/1 Georgia,serif;letter-spacing:-.02em}
+  .stat b small{font:400 14px/1 -apple-system,sans-serif;color:var(--ink3);margin-left:3px}
+  .stat p{margin:9px 0 0;font-size:12.5px;color:var(--ink2);line-height:1.55}
+  .stat.good b{color:var(--forest)} .stat.bad b{color:var(--danger)}
+
+  section{margin-top:62px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .sec-head h2{font:600 21px/1.3 -apple-system,"PingFang SC",sans-serif;margin:0;letter-spacing:-.005em}
+  .sec-head .no{font:11.5px ui-monospace,Menlo,monospace;color:var(--accent);letter-spacing:.1em}
+
+  .bugs{display:grid;gap:18px;margin-top:26px}
+  .bug{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px 26px}
+  .bug-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .tag{font:11px/1 ui-monospace,Menlo,monospace;letter-spacing:.09em;text-transform:uppercase;padding:5px 8px;border:1px solid var(--line-strong);border-radius:2px;color:var(--ink2)}
+  .tag.p1{color:var(--accent);border-color:#dfc3b1;background:#faf1ea}
+  .bug h3{margin:0;font:600 18px/1.4 -apple-system,"PingFang SC",sans-serif}
+  .bug .sub{color:var(--ink2);font-size:13px;margin:3px 0 0}
+  .bug-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;margin-top:18px}
+  .bug-grid .cell h4{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px}
+  .bug-grid .cell p{margin:0;font-size:14px;color:var(--ink)}
+  .bug-grid .cell p.dim{color:var(--ink2);font-size:13px;margin-top:8px}
+  .bug-grid .cell .path{display:block;margin-top:10px;font:12px/1.7 ui-monospace,Menlo,monospace;color:var(--ink2);word-break:break-all}
+  .bug-grid .cell .path em{font-style:normal;color:var(--accent)}
+
+  table{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;margin-top:22px;font-size:13.5px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere;word-break:break-word}
+  th{font:11.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--ink3);border-bottom-color:var(--line-strong)}
+  td.num{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+  td.why{color:var(--ink2);font-size:12.5px;line-height:1.7}
+  .pill{display:inline-block;padding:3px 8px;border-radius:2px;font:11px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.08em}
+  .pill.pass{background:#eaf0eb;color:var(--forest)}
+  .pill.fail{background:#f8e8e4;color:var(--danger)}
+
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:26px}
+  .col h3{font:600 14px/1.4 -apple-system,sans-serif;margin:0 0 4px}
+  .col .hint{font-size:12.5px;color:var(--ink3);margin:0}
+  .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:20px}
+  figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{padding:10px 12px;font-size:12px;color:var(--ink2);border-top:1px solid var(--line);line-height:1.6}
+  figcaption b{display:inline-block;font:10.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;padding:2px 6px;margin-right:6px;border-radius:2px;text-transform:uppercase}
+  figcaption b.b{background:#f8e8e4;color:var(--danger)}
+  figcaption b.a{background:#eaf0eb;color:var(--forest)}
+
+  .code{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-top:16px;font:12.5px/1.9 ui-monospace,Menlo,monospace;color:var(--ink2);white-space:pre-wrap;overflow-wrap:anywhere}
+  .code em{font-style:normal;color:var(--forest)}
+
+  .open ol{margin:18px 0 0;padding-left:20px}
+  .open li{margin:0 0 11px;font-size:13.5px;color:var(--ink2);line-height:1.75}
+  .open li b{color:var(--ink);font-weight:600}
+
+  .smoke{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 24px}
+  .smoke h3{font:600 15px/1.4 -apple-system,sans-serif;margin:0}
+  .smoke-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 26px;margin-top:14px}
+  .smoke-item{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink2)}
+  .smoke-item .pill{flex:none;margin-top:1px}
+
+  .check{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 24px;margin-top:22px}
+  .check li{list-style:none;display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .check li:last-child{border-bottom:0}
+  .check .n{flex:none;width:20px;font:11px/20px ui-monospace,Menlo,monospace;color:var(--ink3)}
+  .check .t{color:var(--ink)}
+  .check .t small{display:block;color:var(--ink3);font-size:12.5px;margin-top:2px}
+  .check ul{padding:0;margin:0}
+
+  .foot{margin-top:70px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);display:flex;flex-wrap:wrap;gap:10px 20px}
+
+  @media (max-width:860px){
+    .wrap{padding:40px 18px 80px}
+    h1{font-size:29px}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat{border-bottom:1px solid var(--line)}
+    .bug-grid,.split,.shots,.smoke-grid{grid-template-columns:minmax(0,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">S2 · Bugfix Report / 拳击馆场景学习模块</div>
+  <h1>三个 Bug，三条根因，一处一处收口</h1>
+  <p class="lede">听音寻找不再提前泄题；连续点击不再跳题或重复计分；造句在输入完的 0ms 就切走也不会丢。视觉、布局、交互架构保持原样，只动了这三处的判定与存储逻辑。</p>
+  <div class="meta">
+    <span>日期 2026-12-24</span>
+    <span>Next 15.5.31 · React 19 · Tailwind v4</span>
+    <span>视口 375 / 390 / 768 / 1440</span>
+    <span>Chromium 真实浏览器 · 无 mock</span>
+  </div>
+
+  <div class="stats">
+    <div class="stat good"><b>8<small>/8</small></b><p>修复后自动化场景全通过（89 条断言）</p></div>
+    <div class="stat bad"><b>0<small>/8</small></b><p>同一套脚本跑修复前代码：全部失败</p></div>
+    <div class="stat good"><b>12<small>路由</small></b><p>npm run build 零报错，lint 与类型检查通过</p></div>
+    <div class="stat good"><b>0</b><p>Console error · 0 异常请求（8 个场景全程）</p></div>
+  </div>
+
+  <section>
+    <div class="sec-head"><span class="no">01</span><h2>根因：不是"显示没藏好"，是线索没统一收口</h2></div>
+    <div class="bugs">
+
+      <article class="bug">
+        <div class="bug-top">
+          <span class="tag p1">P1</span>
+          <h3>Bug 01 · 听音寻找泄露答案</h3>
+        </div>
+        <p class="sub">现象：进入听音寻找后，底部仍完整列出 12 个词和编号，热点 / 发音按钮的无障碍描述里也写着词和释义。</p>
+        <div class="bug-grid">
+          <div class="cell">
+            <h4>根因</h4>
+            <p>"答题"只被当成一个<b>视觉开关</b>：气泡卡和特写标题按 <span class="mono">quiz</span> 隐藏了，但页面下半部分的词表索引、每个热点的 <span class="mono">aria-label</span>、底部"再听一次"发音按钮的 <span class="mono">aria-label</span> 都还照常渲染答案。索引一在，编号就能直接对照。</p>
+            <p class="dim">修复前实测：页面正文里能同时搜到 12 个英文词；12 个热点只有 3 张特写是中性描述。</p>
+            <span class="path"><em>src/components/scene-view.tsx</em> 底部索引 · <em>hotspot-canvas.tsx</em> aria-label · <em>audio-button.tsx</em> aria-label</span>
+          </div>
+          <div class="cell">
+            <h4>修法</h4>
+            <p>把"答题中"变成一个统一状态：底部词表整块换成不写任何词的占位卡；热点与特写统一改成中性无障碍描述；发音按钮换中性 aria；答题时悬停、聚焦都不触发气泡和自动发音。</p>
+            <p class="dim">答对后允许 950ms 展示当前词与含义，展示完自动收回；退出或结算后词表、气泡、自由探索全部恢复。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="bug">
+        <div class="bug-top">
+          <span class="tag p1">P1</span>
+          <h3>Bug 02 · 连续点击重复计分、跳题</h3>
+        </div>
+        <p class="sub">现象：第 3 题连点两次正确答案，直接跳到第 5 题，"一次答对"从 2 变 4，第 4 题被跳过。</p>
+        <div class="bug-grid">
+          <div class="cell">
+            <h4>根因</h4>
+            <p>判定函数用<b>异步 state</b> 推进度：答对后要等 950ms 才 <span class="mono">setFindPos(p+1)</span>，这 950ms 里 <span class="mono">findPos</span> 还是旧值，"这题是否已答完"的判断完全失效。每多点一次就多记 1 分、多挂一个 <span class="mono">setTimeout</span>，两个定时器各 +1 进度 —— 实测双击 <b>0 → 2</b>。</p>
+            <span class="path"><em>src/components/scene-view.tsx</em> pick()</span>
+          </div>
+          <div class="cell">
+            <h4>修法</h4>
+            <p>改成显式状态机 <span class="mono">asking → locked → done</span>，用 <span class="mono">useRef</span> 在答对那一瞬<b>同步</b>上锁；锁内任何点击（全景热点、三张特写、触摸、键盘）直接忽略。题序与进度也放进 ref，判定不再读旧 state。</p>
+            <p class="dim">每题只有一次结算；答错仍可继续点但记入"非首次答对"；切模式/离开页面/重新开始统一清定时器；最后一题只进一次结算页。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="bug">
+        <div class="bug-top">
+          <span class="tag">P2</span>
+          <h3>Bug 03 · 个人造句快速切页丢失</h3>
+        </div>
+        <p class="sub">现象：输入 "My stance has changed." 后立刻点「下一个」，再回到 stance，输入框是空的。</p>
+        <div class="bug-grid">
+          <div class="cell">
+            <h4>根因</h4>
+            <p>700ms 防抖只保存"最后一个定时器里的值"。切词、返回场景、刷新都会让组件卸载或换词，卸载清理只 <span class="mono">clearTimeout</span> 而不提交 —— 还没到点的那一笔直接蒸发；回调闭包还抓着旧词对象，换词后语义也不对。</p>
+            <p class="dim">修复前实测：切走后 localStorage 里连 key 都没有（<span class="mono">{}</span>），100ms / 300ms 两条用例同时失败。</p>
+            <span class="path"><em>src/app/words/[wordId]/page.tsx</em> changeNote() · <em>src/lib/local-store.ts</em> writeStore()</span>
+          </div>
+          <div class="cell">
+            <h4>修法</h4>
+            <p>去掉防抖：<b>每次输入同步写本机</b>（沿用原来的按词存储映射，旧记录原样兼容）。另外在失焦、页面隐藏、pagehide/beforeunload、组件卸载各兜一次底；中文输入法组合期间只更新显示、组合结束立刻落盘；清空也写空串。</p>
+            <p class="dim">写入函数现在返回成功/失败：写失败显示"保存失败"，绝不再出现假的"已保存"。</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">02</span><h2>改了哪 8 个文件（没有动样式与布局）</h2></div>
+    <table>
+      <thead><tr><th>文件</th><th>性质</th><th>改了什么</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">src/components/scene-view.tsx</td><td class="mono">修改</td><td>听音寻找改为状态机 + ref 同步锁；三处定时器统一清理与提交；答题期收起底部词表；发音按钮换中性 aria</td></tr>
+        <tr><td class="mono">src/components/scene/hotspot-canvas.tsx</td><td class="mono">修改</td><td>答题时热点 aria-label 改为中性描述（"听音寻找：点这个位置判断"）</td></tr>
+        <tr><td class="mono">src/components/audio-button.tsx</td><td class="mono">修改</td><td>新增可选 <span class="mono">ariaLabel</span>，默认仍是"播放发音 …"，单词页等原有用法不变</td></tr>
+        <tr><td class="mono">src/app/words/[wordId]/page.tsx</td><td class="mono">修改</td><td>造句改为输入即同步落盘；卸载/隐藏兜底 flush；组合输入处理；保存失败如实提示</td></tr>
+        <tr><td class="mono">src/lib/local-store.ts</td><td class="mono">修改</td><td><span class="mono">writeStore</span> 返回布尔，让"是否真的写成功"可判断</td></tr>
+        <tr><td class="mono">tests/bugfix-regression.mjs</td><td class="mono">新增</td><td>8 个真实浏览器回归场景，89 条断言，覆盖三处验收清单</td></tr>
+        <tr><td class="mono">tests/other-features-smoke.mjs</td><td class="mono">新增</td><td>11 项其他功能冒烟：双义、悬停气泡、返回位置、动作连贯、单词墙、遮罩、收藏、复习、海报导出</td></tr>
+        <tr><td class="mono">package.json</td><td class="mono">修改</td><td>加 <span class="mono">test:bugfix</span> 与 <span class="mono">test:smoke</span></td></tr>
+      </tbody>
+    </table>
+    <p class="hint" style="margin-top:12px;color:var(--ink3);font-size:12.5px">未改：全局配色与纸张背景、三张特写卡点击进详情、9 热点 + 3 特写结构、双义切换、画风锁定、单词墙 / 详情 / 海报导出的视觉。</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">03</span><h2>修复前 / 修复后：同一套脚本，两份结果</h2></div>
+    <div class="split">
+      <div class="col">
+        <h3>修复前（HEAD 代码另起 3101 实例）</h3>
+        <p class="hint">0 / 8 通过，失败原因与产品报告一一对上。</p>
+        <table>
+          <thead><tr><th>场景</th><th>结果</th><th>关键失败证据</th></tr></thead>
+          <tbody><tr>
+      <td class="mono">bug01-hide-answer</td>
+      <td>听音寻找全程不泄题 + 退出恢复</td>
+      <td><span class="pill fail">FAIL</span></td>
+      <td class="why">× 答题期间页面正文不含任何目标单词 :: ring,guard,jab,dodge,hook,counter,canvas,corner,stance,round,wrap,strike<br>× 底部 12 词索引已隐藏 :: count=1<br>× 底部改为不泄题的占位说明 :: count=0</td>
+    </tr><tr>
+      <td class="mono">bug02-double-click</td>
+      <td>双击 / 连点 5 次 / 正确错误交替 / 最后一题</td>
+      <td><span class="pill fail">FAIL</span></td>
+      <td class="why">× 双击正确答案只前进 1 题 :: 0 -&gt; 2<br>× 双击正确答案只 +1 分 :: 0 -&gt; 2</td>
+    </tr><tr>
+      <td class="mono">bug02-touch</td>
+      <td>手机连续触摸</td>
+      <td><span class="pill fail">FAIL</span></td>
+      <td class="why">—</td>
+    </tr><tr>
+      <td class="mono">bug03-sentence</td>
+      <td>造句即时落盘（0/100/300/700ms）</td>
+      <td><span class="pill fail">FAIL</span></td>
+      <td class="why">× 输入后立刻切下一个词再返回，内容仍在<br>× localStorage 里 stance 已是最新句子 :: {}<br>× 输入后 100ms 返回场景 内容保留 :: 实际=""</td>
+    </tr><tr>
+      <td class="mono">viewport-375</td>
+      <td>视口 375×812</td>
+      <td><span class="pill fail">FAIL</span></td>
+      <td class="why">× 答题页正文无单词<br>× 底部索引收起<br>× 滚到底部也没有答案</td>
+    </tr><tr>
+      <td class="mono">viewport-390</td>
+      <td>视口 390×844</td>
+      <td><span class="pill fail">FAIL</span></td>
+      <td class="why">× 答题页正文无单词<br>× 底部索引收起<br>× 滚到底部也没有答案</td>
+    </tr><tr>
+      <td class="mono">viewport-768</td>
+      <td>视口 768×1024</td>
+      <td><span class="pill fail">FAIL</span></td>
+      <td class="why">× 答题页正文无单词<br>× 底部索引收起<br>× 滚到底部也没有答案</td>
+    </tr><tr>
+      <td class="mono">viewport-1440</td>
+      <td>视口 1440×900</td>
+      <td><span class="pill fail">FAIL</span></td>
+      <td class="why">× 答题页正文无单词<br>× 底部索引收起<br>× 滚到底部也没有答案</td>
+    </tr></tbody>
+        </table>
+      </div>
+      <div class="col">
+        <h3>修复后（当前工作区 · 3000）</h3>
+        <p class="hint">8 / 8 通过，89 条断言全绿，Console 与 Network 干净。</p>
+        <table>
+          <thead><tr><th>场景</th><th>断言</th><th>错误</th><th>结果</th></tr></thead>
+          <tbody><tr>
+      <td class="mono">bug01-hide-answer</td>
+      <td>听音寻找全程不泄题 + 退出恢复</td>
+      <td class="num">19/19</td>
+      <td class="num">0</td>
+      <td><span class="pill pass">PASS</span></td>
+    </tr><tr>
+      <td class="mono">bug02-double-click</td>
+      <td>双击 / 连点 5 次 / 正确错误交替 / 最后一题</td>
+      <td class="num">36/36</td>
+      <td class="num">0</td>
+      <td><span class="pill pass">PASS</span></td>
+    </tr><tr>
+      <td class="mono">bug02-touch</td>
+      <td>手机连续触摸</td>
+      <td class="num">3/3</td>
+      <td class="num">0</td>
+      <td><span class="pill pass">PASS</span></td>
+    </tr><tr>
+      <td class="mono">bug03-sentence</td>
+      <td>造句即时落盘（0/100/300/700ms）</td>
+      <td class="num">15/15</td>
+      <td class="num">0</td>
+      <td><span class="pill pass">PASS</span></td>
+    </tr><tr>
+      <td class="mono">viewport-375</td>
+      <td>视口 375×812</td>
+      <td class="num">4/4</td>
+      <td class="num">0</td>
+      <td><span class="pill pass">PASS</span></td>
+    </tr><tr>
+      <td class="mono">viewport-390</td>
+      <td>视口 390×844</td>
+      <td class="num">4/4</td>
+      <td class="num">0</td>
+      <td><span class="pill pass">PASS</span></td>
+    </tr><tr>
+      <td class="mono">viewport-768</td>
+      <td>视口 768×1024</td>
+      <td class="num">4/4</td>
+      <td class="num">0</td>
+      <td><span class="pill pass">PASS</span></td>
+    </tr><tr>
+      <td class="mono">viewport-1440</td>
+      <td>视口 1440×900</td>
+      <td class="num">4/4</td>
+      <td class="num">0</td>
+      <td><span class="pill pass">PASS</span></td>
+    </tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="smoke">
+      <h3>顺手验了其他功能：11 项冒烟，0 问题</h3>
+      <p class="hint" style="color:var(--ink3);font-size:12.5px;margin:4px 0 0">同一轮真实浏览器里跑，Console 0 error、Network 0 失败请求。</p>
+      <div class="smoke-grid">
+        <span class="smoke-item"><span class="pill pass">PASS</span>双义开关（场景含义 ⇄ 考试延伸义）</span><span class="smoke-item"><span class="pill pass">PASS</span>悬停气泡 + 自动发音（自由浏览）</span><span class="smoke-item"><span class="pill pass">PASS</span>点热点进 ring 详情</span><span class="smoke-item"><span class="pill pass">PASS</span>从详情返回，滚动位置 700→700</span><span class="smoke-item"><span class="pill pass">PASS</span>动作连贯 5 步可步进</span><span class="smoke-item"><span class="pill pass">PASS</span>单词墙 12 格图集全部加载</span><span class="smoke-item"><span class="pill pass">PASS</span>单词墙 24 个详情入口</span><span class="smoke-item"><span class="pill pass">PASS</span>遮罩：关 + 点击揭晓答案</span><span class="smoke-item"><span class="pill pass">PASS</span>收藏写入本机</span><span class="smoke-item"><span class="pill pass">PASS</span>加入复习写入本机</span><span class="smoke-item"><span class="pill pass">PASS</span>导出 3:4 海报触发下载</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">04</span><h2>截图：左修复前，右修复后</h2></div>
+    <p class="hint" style="color:var(--ink3);font-size:12.5px;margin:10px 0 0">全部来自 Playwright 真实浏览器截图，没有手绘或合成图。修复前那三张是同一个测试脚本跑旧代码时自动留下的。</p>
+    <div class="shots">
+      <figure>
+        <img src="before/before-viewport-375-bottom.png" alt="修复前：听音寻找底部仍列出 12 个词" />
+        <figcaption><b class="b">修复前</b>375 手机滚到底部：12 个词和编号照常列着，直接对照就能找到答案。</figcaption>
+      </figure>
+      <figure>
+        <img src="shots/after-viewport-375-bottom.png" alt="修复后：底部换成词表已收起" />
+        <figcaption><b class="a">修复后</b>375 手机滚到底部：整块换成"词表已收起"，一个词都不出现，只留第几题。</figcaption>
+      </figure>
+      <figure>
+        <img src="before/before-bug02-double-click-fail.png" alt="修复前：双击一次直接跳到第 3 题、一次答对 2" />
+        <figcaption><b class="b">修复前</b>第 1 题双击正确答案：直接变成"第 3 / 12 题 · 一次答对 2"，第 2 题被跳过。</figcaption>
+      </figure>
+      <figure>
+        <img src="shots/after-bug02-result.png" alt="修复后：12 题逐题结算，正确率 92%" />
+        <figcaption><b class="a">修复后</b>双击、连点 5 次、交替点击全跑完：12 题逐题结算，11 / 12 首次答对 = 92%，第 5 题故意答错只记错词。</figcaption>
+      </figure>
+      <figure>
+        <img src="before/before-bug03-textarea-lost.png" alt="修复前：返回 stance 后输入框为空" />
+        <figcaption><b class="b">修复前</b>输入后立刻点「下一个」，再返回 stance：输入框被清空，本机存储里也没有这条记录。</figcaption>
+      </figure>
+      <figure>
+        <img src="shots/after-bug03-textarea-kept.png" alt="修复后：返回 stance 后句子仍在" />
+        <figcaption><b class="a">修复后</b>同样操作：句子还在，本机存储里 <span class="mono">stance</span> 就是最后输入的那句，且状态是"已保存"。</figcaption>
+      </figure>
+      <figure>
+        <img src="shots/after-bug01-hover-no-leak.png" alt="修复后：悬停热点没有任何提示卡" />
+        <figcaption><b class="a">修复后</b>鼠标停在热点上 500ms：没有气泡、没有单词、没有自动发音。</figcaption>
+      </figure>
+      <figure>
+        <img src="shots/after-bug01-reveal-after-answer.png" alt="修复后：答对后短暂展示当前词" />
+        <figcaption><b class="a">修复后</b>答对才允许短暂展示"对，就是 round · 回合"，950ms 后自动收回。</figcaption>
+      </figure>
+      <figure>
+        <img src="shots/after-bug01-exit-restored.png" alt="修复后：退出测试，词表与悬停恢复" />
+        <figcaption><b class="a">修复后</b>切回自由浏览：12 词索引、悬停气泡、点击进详情全部恢复。</figcaption>
+      </figure>
+      <figure>
+        <img src="shots/after-bug02-touch.png" alt="修复后：手机连点 5 次只算一次" />
+        <figcaption><b class="a">修复后</b>手机视口连点 5 下正确答案：只前进 1 题、只 +1 分。</figcaption>
+      </figure>
+      <figure>
+        <img src="shots/after-viewport-768-top.png" alt="修复后：768 平板" />
+        <figcaption><b class="a">修复后</b>768×1024 平板：答题页无单词、无横向溢出。</figcaption>
+      </figure>
+      <figure>
+        <img src="shots/after-viewport-1440-top.png" alt="修复后：1440 电脑" />
+        <figcaption><b class="a">修复后</b>1440×900 电脑：同上，热点只剩编号圆点。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">05</span><h2>怎么复跑这套回归</h2></div>
+    <div class="code">npm run dev                        <em># 终端 A</em>
+PLAYWRIGHT_HOME=/tmp/sn-snap npm run test:bugfix   <em># 终端 B：三个 Bug 的 8 个场景</em>
+PLAYWRIGHT_HOME=/tmp/sn-snap npm run test:smoke    <em># 其他功能冒烟：11 项</em>
+
+<em># 输出</em>
+preview/s2-bugfix/_results-after.json   <em># 逐条断言记录</em>
+preview/s2-bugfix/shots/                <em># 修复后截图</em>
+preview/s2-bugfix/before/               <em># 修复前截图（另起旧代码实例时生成）</em></div>
+  </section>
+
+  <section class="open">
+    <div class="sec-head"><span class="no">06</span><h2>还没验证到 / 仍然存在的空白</h2></div>
+    <ol>
+      <li><b>真机：</b>只在 Chromium 里模拟了 375/390 手机与触摸事件，没有在 iPhone / Android 真机和微信内置浏览器上跑过。</li><li><b>输入法：</b>Playwright 无法驱动系统级拼音组合态，composition 分支只走了直接键入 + 中文文本，真实中文输入法下的光标表现没人工验证。</li><li><b>发音：</b>语音仍走浏览器 speechSynthesis，本轮没有改动发音实现，也没有逐词验证音色和是否叠加（上一轮已验证单通道）。</li><li><b>存储写失败：</b>「保存失败」提示是人为让 localStorage.setItem 抛异常验证的；真正存储写满、隐私模式被系统打断的场景没复现。</li><li><b>屏幕阅读器：</b>只检查了 aria-label 文本，没有用 VoiceOver / NVDA 人工听读一遍。</li><li><b>触屏笔记本：</b>1440 的悬停逻辑按鼠标验证，触屏笔记本的 hover 行为未测。</li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">07</span><h2>照着点就能验（大白话清单）</h2></div>
+    <ul class="check">
+      <li><span class="n">01</span><span class="t">进「听音寻找」，从最上面滚到最下面<small>应该看不到任何英文单词和中文释义，底部写着"词表已收起"。</small></span></li>
+      <li><span class="n">02</span><span class="t">鼠标在热点上停一会，再用 Tab 键切到热点<small>两种情况都不出气泡、不出声、读屏也读不出单词。</small></span></li>
+      <li><span class="n">03</span><span class="t">随便点对一题<small>会短暂显示"对，就是 xxx"，然后自动到下一题；进度只加 1。</small></span></li>
+      <li><span class="n">04</span><span class="t">对着正确答案快速点 2 下、5 下、点完马上切走再回来<small>永远只算 1 题，回来接着下一题，不会跳过任何一题。</small></span></li>
+      <li><span class="n">05</span><span class="t">先故意点错再点对<small>错词被记下来，但"一次答对"不加分，正确率不会虚高。</small></span></li>
+      <li><span class="n">06</span><span class="t">完整答完 12 题<small>最后只出现一张结算卡，正确率 = 一次答对 / 12，最多 100%。</small></span></li>
+      <li><span class="n">07</span><span class="t">在 /words/stance 写一句，马上点「下一个」→ 再回来 / 直接刷新<small>内容都还在，状态是真实的"已保存"。</small></span></li>
+      <li><span class="n">08</span><span class="t">切回「自由浏览」<small>底部 12 个词入口、悬停气泡、点进详情全部和以前一样。</small></span></li>
+    </ul>
+  </section>
+
+  <div class="foot">
+    <span>preview/s2-bugfix/index.html</span>
+    <span>证据：_results-after.json · _results-before.json · shots/ · before/</span>
+    <span>构建：npm run build（12 路由，零报错）</span>
+  </div>
+
+</div>
+</body>
+</html>

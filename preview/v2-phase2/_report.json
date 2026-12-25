@@ -1,0 +1,298 @@
+{
+  "768": {
+    "size": {
+      "name": "768",
+      "w": 768,
+      "h": 1024
+    },
+    "frame": {
+      "w": 720,
+      "h": 405,
+      "top": 193
+    },
+    "aspect": 1.8,
+    "img": {
+      "w": 718,
+      "h": 403
+    },
+    "dotCount": 9,
+    "dotIndexes": [
+      "1",
+      "2",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "hitSize": {
+      "minW": 44,
+      "minH": 44
+    },
+    "minCenterDist": 50.9,
+    "hitOverlaps": 0,
+    "dotsInsideCanvas": true,
+    "englishToggle": {
+      "imgSame": true,
+      "dotsSame": true,
+      "labelsVisible": 9
+    },
+    "zoom": {
+      "label": "200%",
+      "dotsMoved": true,
+      "resetExact": true,
+      "labelAfterReset": "100%"
+    },
+    "hover": {
+      "labelShown": true,
+      "wheelZoomLabel": "130%"
+    },
+    "cardCount": 12,
+    "cardLayout": {
+      "gutter": 24,
+      "cardsPerRow": 3,
+      "gap": 12
+    },
+    "mark": {
+      "ringUnknown": "true",
+      "guardKnown": "true",
+      "unknownCount": "不会1",
+      "knownCount": "会1"
+    },
+    "persist": {
+      "viewRestored": true,
+      "ringUnknown": "true",
+      "guardKnown": "true"
+    },
+    "filter": {
+      "visible": 1,
+      "index": "1",
+      "unmarkClears": true
+    }
+  },
+  "390x844": {
+    "size": {
+      "name": "390x844",
+      "w": 390,
+      "h": 844
+    },
+    "frame": {
+      "w": 358,
+      "h": 201.4,
+      "top": 100
+    },
+    "aspect": 1.8,
+    "img": {
+      "w": 356,
+      "h": 199.4
+    },
+    "dotCount": 9,
+    "dotIndexes": [
+      "1",
+      "2",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "hitSize": {
+      "minW": 40,
+      "minH": 40
+    },
+    "minCenterDist": 44.1,
+    "hitOverlaps": 0,
+    "dotsInsideCanvas": true,
+    "englishToggle": {
+      "imgSame": true,
+      "dotsSame": true,
+      "labelsVisible": 9
+    },
+    "zoom": {
+      "label": "200%",
+      "dotsMoved": true,
+      "resetExact": true,
+      "labelAfterReset": "100%"
+    },
+    "tap": {
+      "opened": true,
+      "lemmaShown": true,
+      "collapsedBySecondTap": true,
+      "blankCloses": true
+    },
+    "cardCount": 12,
+    "cardLayout": {
+      "gutter": 16,
+      "cardsPerRow": 2,
+      "gap": 12
+    },
+    "mark": {
+      "ringUnknown": "true",
+      "guardKnown": "true",
+      "unknownCount": "不会1",
+      "knownCount": "会1"
+    },
+    "persist": {
+      "viewRestored": true,
+      "ringUnknown": "true",
+      "guardKnown": "true"
+    },
+    "filter": {
+      "visible": 1,
+      "index": "1",
+      "unmarkClears": true
+    }
+  },
+  "375x812": {
+    "size": {
+      "name": "375x812",
+      "w": 375,
+      "h": 812
+    },
+    "frame": {
+      "w": 343,
+      "h": 192.9,
+      "top": 100
+    },
+    "aspect": 1.8,
+    "img": {
+      "w": 341,
+      "h": 190.9
+    },
+    "dotCount": 9,
+    "dotIndexes": [
+      "1",
+      "2",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "hitSize": {
+      "minW": 40,
+      "minH": 40
+    },
+    "minCenterDist": 44.1,
+    "hitOverlaps": 0,
+    "dotsInsideCanvas": true,
+    "englishToggle": {
+      "imgSame": true,
+      "dotsSame": true,
+      "labelsVisible": 9
+    },
+    "zoom": {
+      "label": "200%",
+      "dotsMoved": true,
+      "resetExact": true,
+      "labelAfterReset": "100%"
+    },
+    "tap": {
+      "opened": true,
+      "lemmaShown": true,
+      "collapsedBySecondTap": true,
+      "blankCloses": true
+    },
+    "cardCount": 12,
+    "cardLayout": {
+      "gutter": 16,
+      "cardsPerRow": 2,
+      "gap": 12
+    },
+    "mark": {
+      "ringUnknown": "true",
+      "guardKnown": "true",
+      "unknownCount": "不会1",
+      "knownCount": "会1"
+    },
+    "persist": {
+      "viewRestored": true,
+      "ringUnknown": "true",
+      "guardKnown": "true"
+    },
+    "filter": {
+      "visible": 1,
+      "index": "1",
+      "unmarkClears": true
+    }
+  },
+  "1440x900": {
+    "size": {
+      "name": "1440x900",
+      "w": 1440,
+      "h": 900
+    },
+    "frame": {
+      "w": 1152,
+      "h": 648,
+      "top": 193
+    },
+    "aspect": 1.8,
+    "img": {
+      "w": 1150,
+      "h": 646
+    },
+    "dotCount": 9,
+    "dotIndexes": [
+      "1",
+      "2",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "hitSize": {
+      "minW": 44,
+      "minH": 44
+    },
+    "minCenterDist": 81.6,
+    "hitOverlaps": 0,
+    "dotsInsideCanvas": true,
+    "englishToggle": {
+      "imgSame": true,
+      "dotsSame": true,
+      "labelsVisible": 9
+    },
+    "zoom": {
+      "label": "200%",
+      "dotsMoved": true,
+      "resetExact": true,
+      "labelAfterReset": "100%"
+    },
+    "hover": {
+      "labelShown": true,
+      "wheelZoomLabel": "130%"
+    },
+    "cardCount": 12,
+    "cardLayout": {
+      "gutter": 144,
+      "cardsPerRow": 4,
+      "gap": 12
+    },
+    "mark": {
+      "ringUnknown": "true",
+      "guardKnown": "true",
+      "unknownCount": "不会1",
+      "knownCount": "会1"
+    },
+    "persist": {
+      "viewRestored": true,
+      "ringUnknown": "true",
+      "guardKnown": "true"
+    },
+    "filter": {
+      "visible": 1,
+      "index": "1",
+      "unmarkClears": true
+    }
+  }
+}

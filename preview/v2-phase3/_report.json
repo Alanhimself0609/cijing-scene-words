@@ -1,0 +1,469 @@
+{
+  "checks": [
+    {
+      "name": "mobile 4 tabs (390)",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "hero links to boxing (390)",
+      "pass": true,
+      "detail": "/scenes/boxing-gym"
+    },
+    {
+      "name": "create carries input (390)",
+      "pass": true,
+      "detail": "最近在准备考研，每天去图书馆，晚上偶尔去"
+    },
+    {
+      "name": "scene hides global nav (390)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cards count 12 (390)",
+      "pass": true,
+      "detail": "12"
+    },
+    {
+      "name": "mark unknown saved (390)",
+      "pass": true,
+      "detail": "ring"
+    },
+    {
+      "name": "mark known saved (390)",
+      "pass": true,
+      "detail": "guard"
+    },
+    {
+      "name": "wordbank real progress shown (390)",
+      "pass": true,
+      "detail": "3,267|2|1|1|3,265|0.1%"
+    },
+    {
+      "name": "wordbank rows loaded (390)",
+      "pass": true,
+      "detail": "20"
+    },
+    {
+      "name": "search english (390)",
+      "pass": true,
+      "detail": "regret ×1"
+    },
+    {
+      "name": "search chinese (390)",
+      "pass": true,
+      "detail": "×2"
+    },
+    {
+      "name": "filter unknown shows marked word (390)",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "review list has scene (390)",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "review default only unknown (390)",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "undo offered (390)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "completion tip shown (390)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "wordbank reload ok (390)",
+      "pass": true,
+      "detail": "20"
+    },
+    {
+      "name": "marks persist after reload (390)",
+      "pass": true,
+      "detail": "2"
+    },
+    {
+      "name": "library has real scene (390)",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "library columns (390)",
+      "pass": true,
+      "detail": "2"
+    },
+    {
+      "name": "no horizontal overflow (390)",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "mobile 4 tabs (375)",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "hero links to boxing (375)",
+      "pass": true,
+      "detail": "/scenes/boxing-gym"
+    },
+    {
+      "name": "create carries input (375)",
+      "pass": true,
+      "detail": "最近在准备考研，每天去图书馆，晚上偶尔去"
+    },
+    {
+      "name": "scene hides global nav (375)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cards count 12 (375)",
+      "pass": true,
+      "detail": "12"
+    },
+    {
+      "name": "mark unknown saved (375)",
+      "pass": true,
+      "detail": "ring"
+    },
+    {
+      "name": "mark known saved (375)",
+      "pass": true,
+      "detail": "guard"
+    },
+    {
+      "name": "wordbank real progress shown (375)",
+      "pass": true,
+      "detail": "3,267|2|1|1|3,265|0.1%"
+    },
+    {
+      "name": "wordbank rows loaded (375)",
+      "pass": true,
+      "detail": "20"
+    },
+    {
+      "name": "search english (375)",
+      "pass": true,
+      "detail": "regret ×1"
+    },
+    {
+      "name": "search chinese (375)",
+      "pass": true,
+      "detail": "×2"
+    },
+    {
+      "name": "filter unknown shows marked word (375)",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "review list has scene (375)",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "review default only unknown (375)",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "undo offered (375)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "completion tip shown (375)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "wordbank reload ok (375)",
+      "pass": true,
+      "detail": "20"
+    },
+    {
+      "name": "marks persist after reload (375)",
+      "pass": true,
+      "detail": "2"
+    },
+    {
+      "name": "library has real scene (375)",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "library columns (375)",
+      "pass": true,
+      "detail": "2"
+    },
+    {
+      "name": "no horizontal overflow (375)",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "desktop nav 4 links (768)",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "hero links to boxing (768)",
+      "pass": true,
+      "detail": "/scenes/boxing-gym"
+    },
+    {
+      "name": "create carries input (768)",
+      "pass": true,
+      "detail": "最近在准备考研，每天去图书馆，晚上偶尔去"
+    },
+    {
+      "name": "scene hides global nav (768)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cards count 12 (768)",
+      "pass": true,
+      "detail": "12"
+    },
+    {
+      "name": "mark unknown saved (768)",
+      "pass": true,
+      "detail": "ring"
+    },
+    {
+      "name": "mark known saved (768)",
+      "pass": true,
+      "detail": "guard"
+    },
+    {
+      "name": "wordbank real progress shown (768)",
+      "pass": true,
+      "detail": "3,267|2|1|1|3,265|0.1%"
+    },
+    {
+      "name": "wordbank rows loaded (768)",
+      "pass": true,
+      "detail": "20"
+    },
+    {
+      "name": "search english (768)",
+      "pass": true,
+      "detail": "regret ×1"
+    },
+    {
+      "name": "search chinese (768)",
+      "pass": true,
+      "detail": "×2"
+    },
+    {
+      "name": "filter unknown shows marked word (768)",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "review list has scene (768)",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "review default only unknown (768)",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "undo offered (768)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "completion tip shown (768)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "wordbank reload ok (768)",
+      "pass": true,
+      "detail": "20"
+    },
+    {
+      "name": "marks persist after reload (768)",
+      "pass": true,
+      "detail": "2"
+    },
+    {
+      "name": "library has real scene (768)",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "library columns (768)",
+      "pass": true,
+      "detail": "3"
+    },
+    {
+      "name": "no horizontal overflow (768)",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "desktop nav 4 links (1440)",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "hero links to boxing (1440)",
+      "pass": true,
+      "detail": "/scenes/boxing-gym"
+    },
+    {
+      "name": "create carries input (1440)",
+      "pass": true,
+      "detail": "最近在准备考研，每天去图书馆，晚上偶尔去"
+    },
+    {
+      "name": "scene hides global nav (1440)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cards count 12 (1440)",
+      "pass": true,
+      "detail": "12"
+    },
+    {
+      "name": "mark unknown saved (1440)",
+      "pass": true,
+      "detail": "ring"
+    },
+    {
+      "name": "mark known saved (1440)",
+      "pass": true,
+      "detail": "guard"
+    },
+    {
+      "name": "wordbank real progress shown (1440)",
+      "pass": true,
+      "detail": "3,267|2|1|1|3,265|0.1%"
+    },
+    {
+      "name": "wordbank rows loaded (1440)",
+      "pass": true,
+      "detail": "20"
+    },
+    {
+      "name": "search english (1440)",
+      "pass": true,
+      "detail": "regret ×1"
+    },
+    {
+      "name": "search chinese (1440)",
+      "pass": true,
+      "detail": "×2"
+    },
+    {
+      "name": "filter unknown shows marked word (1440)",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "review list has scene (1440)",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "review default only unknown (1440)",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "undo offered (1440)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "completion tip shown (1440)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "wordbank reload ok (1440)",
+      "pass": true,
+      "detail": "20"
+    },
+    {
+      "name": "marks persist after reload (1440)",
+      "pass": true,
+      "detail": "2"
+    },
+    {
+      "name": "library has real scene (1440)",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "library columns (1440)",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "no horizontal overflow (1440)",
+      "pass": true,
+      "detail": "0"
+    }
+  ],
+  "shots": [
+    "home-390.png",
+    "scene-panorama-390.png",
+    "scene-cards-390.png",
+    "wordbank-390.png",
+    "review-list-390.png",
+    "review-cards-390.png",
+    "review-done-390.png",
+    "library-390.png",
+    "settings-390.png",
+    "home-375.png",
+    "scene-panorama-375.png",
+    "scene-cards-375.png",
+    "wordbank-375.png",
+    "review-list-375.png",
+    "review-cards-375.png",
+    "review-done-375.png",
+    "library-375.png",
+    "settings-375.png",
+    "home-768.png",
+    "scene-panorama-768.png",
+    "scene-cards-768.png",
+    "wordbank-768.png",
+    "review-list-768.png",
+    "review-cards-768.png",
+    "review-done-768.png",
+    "library-768.png",
+    "settings-768.png",
+    "home-1440.png",
+    "scene-panorama-1440.png",
+    "scene-cards-1440.png",
+    "wordbank-1440.png",
+    "review-list-1440.png",
+    "review-cards-1440.png",
+    "review-done-1440.png",
+    "library-1440.png",
+    "settings-1440.png"
+  ],
+  "errors": [],
+  "summary": {
+    "total": 84,
+    "passed": 84,
+    "failed": [],
+    "consoleErrors": []
+  }
+}

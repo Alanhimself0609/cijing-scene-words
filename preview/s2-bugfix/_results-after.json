@@ -1,0 +1,560 @@
+{
+  "tag": "after",
+  "base": "http://localhost:3000",
+  "at": "2026-12-24T05:11:45.953Z",
+  "pass": 8,
+  "fail": 0,
+  "results": [
+    {
+      "id": "bug01-hide-answer",
+      "name": "Bug01 听音寻找全程不泄露答案 + 退出恢复",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "steps": [
+        {
+          "label": "答题期间页面正文不含任何目标单词",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "答题期间页面正文不含中文释义",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "底部 12 词索引已隐藏",
+          "ok": true,
+          "extra": "count=0"
+        },
+        {
+          "label": "底部改为不泄题的占位说明",
+          "ok": true,
+          "extra": "count=1"
+        },
+        {
+          "label": "aria-label / alt / title 不含答案",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "9 个热点 + 3 张特写都用中性无障碍描述",
+          "ok": true,
+          "extra": "count=12"
+        },
+        {
+          "label": "悬停不出提示卡",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "悬停后页面仍无单词",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "键盘可以聚焦到热点，且描述中性",
+          "ok": true,
+          "extra": "听音寻找：点这个位置判断"
+        },
+        {
+          "label": "聚焦态无障碍文本不含答案",
+          "ok": true,
+          "extra": "听音寻找：点这个位置判断"
+        },
+        {
+          "label": "键盘 Enter 可以作答（答题逻辑生效）",
+          "ok": true,
+          "extra": "reveal=0 hint=1"
+        },
+        {
+          "label": "答对后短暂展示当前单词",
+          "ok": true,
+          "extra": "对，就是 dodge · 闪避；上身一偏，让来拳落空"
+        },
+        {
+          "label": "展示结束后立刻收回，不留在页面上",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "答对只前进一题",
+          "ok": true,
+          "extra": "0 -> 1"
+        },
+        {
+          "label": "退出后底部 12 词索引恢复",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "退出后占位说明消失",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "退出后 12 个单词入口都在",
+          "ok": true,
+          "extra": "count=12"
+        },
+        {
+          "label": "退出后热点恢复为正常无障碍描述",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "退出后悬停提示恢复正常",
+          "ok": true,
+          "extra": ""
+        }
+      ],
+      "status": "PASS",
+      "problems": [],
+      "errors": []
+    },
+    {
+      "id": "bug02-double-click",
+      "name": "Bug02 双击/连点/交替点击/最后一题只结算一次",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "steps": [
+        {
+          "label": "双击正确答案只前进 1 题",
+          "ok": true,
+          "extra": "0 -> 1"
+        },
+        {
+          "label": "双击正确答案只 +1 分",
+          "ok": true,
+          "extra": "0 -> 1"
+        },
+        {
+          "label": "双击没有产生错词记录",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "连点 5 次只前进 1 题",
+          "ok": true,
+          "extra": "1 -> 2"
+        },
+        {
+          "label": "连点 5 次只 +1 分",
+          "ok": true,
+          "extra": "1 -> 2"
+        },
+        {
+          "label": "正确/错误瞬间交替只前进 1 题",
+          "ok": true,
+          "extra": "2 -> 3"
+        },
+        {
+          "label": "交替点击只 +1 分",
+          "ok": true,
+          "extra": "2 -> 3"
+        },
+        {
+          "label": "锁定期间的错误点击不记错词",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "答对后立刻退出，这一题先结算掉",
+          "ok": true,
+          "extra": "3 -> 4"
+        },
+        {
+          "label": "答案分已记入，且只有一分",
+          "ok": true,
+          "extra": "3 -> 4"
+        },
+        {
+          "label": "重新进入后从下一题继续",
+          "ok": true,
+          "extra": "findPos=4"
+        },
+        {
+          "label": "重新进入后没有残留反馈",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "答错记入错词",
+          "ok": true,
+          "extra": "wrap"
+        },
+        {
+          "label": "答错后给出提示，可继续尝试",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "答错后再答对只前进 1 题",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "答错后再答对不计入首次答对",
+          "ok": true,
+          "extra": "4 -> 4"
+        },
+        {
+          "label": "第 6 题单击只前进 1 题",
+          "ok": true,
+          "extra": "5 -> 6"
+        },
+        {
+          "label": "第 6 题单击只 +1 分",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "第 7 题单击只前进 1 题",
+          "ok": true,
+          "extra": "6 -> 7"
+        },
+        {
+          "label": "第 7 题单击只 +1 分",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "第 8 题单击只前进 1 题",
+          "ok": true,
+          "extra": "7 -> 8"
+        },
+        {
+          "label": "第 8 题单击只 +1 分",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "第 9 题单击只前进 1 题",
+          "ok": true,
+          "extra": "8 -> 9"
+        },
+        {
+          "label": "第 9 题单击只 +1 分",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "第 10 题单击只前进 1 题",
+          "ok": true,
+          "extra": "9 -> 10"
+        },
+        {
+          "label": "第 10 题单击只 +1 分",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "第 11 题单击只前进 1 题",
+          "ok": true,
+          "extra": "10 -> 11"
+        },
+        {
+          "label": "第 11 题单击只 +1 分",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "最后一题答完正好 12 / 12",
+          "ok": true,
+          "extra": "12"
+        },
+        {
+          "label": "首次答对数量不超过 12",
+          "ok": true,
+          "extra": "11"
+        },
+        {
+          "label": "结算卡只出现一次",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "正确率 = 首次答对 / 12",
+          "ok": true,
+          "extra": "92% vs 11/12"
+        },
+        {
+          "label": "正确率不超过 100%",
+          "ok": true,
+          "extra": "92%"
+        },
+        {
+          "label": "只有第 5 题错过后再答对，首次答对 11 / 12",
+          "ok": true,
+          "extra": "11"
+        },
+        {
+          "label": "测试结束后词表索引恢复",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "结算后再点不会重复结算",
+          "ok": true,
+          "extra": ""
+        }
+      ],
+      "status": "PASS",
+      "problems": [],
+      "errors": []
+    },
+    {
+      "id": "bug02-touch",
+      "name": "Bug02 手机连续触摸只结算一次",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "steps": [
+        {
+          "label": "手机连点 5 次只前进 1 题",
+          "ok": true,
+          "extra": "0 -> 1"
+        },
+        {
+          "label": "手机连点 5 次只 +1 分",
+          "ok": true,
+          "extra": "0 -> 1"
+        },
+        {
+          "label": "没有跳题",
+          "ok": true,
+          "extra": "findPos=1"
+        }
+      ],
+      "status": "PASS",
+      "problems": [],
+      "errors": []
+    },
+    {
+      "id": "bug03-sentence",
+      "name": "Bug03 造句即时落盘：切词/返回/刷新/清空/失败提示",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "steps": [
+        {
+          "label": "输入后立刻切下一个词再返回，内容仍在",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "localStorage 里 stance 已是最新句子",
+          "ok": true,
+          "extra": "{\"stance\":\"My stance has changed.\",\"round\":\"\"}"
+        },
+        {
+          "label": "输入后 100ms 返回场景 内容保留",
+          "ok": true,
+          "extra": "实际=\"The ring is old.\""
+        },
+        {
+          "label": "输入后 300ms 刷新 内容保留",
+          "ok": true,
+          "extra": "实际=\"I keep my guard up.\""
+        },
+        {
+          "label": "输入后 700ms 刷新 内容保留",
+          "ok": true,
+          "extra": "实际=\"Back to the corner.\""
+        },
+        {
+          "label": "stance 没有被 round 的句子覆盖",
+          "ok": true,
+          "extra": "Stance one."
+        },
+        {
+          "label": "round 保存了自己的句子",
+          "ok": true,
+          "extra": "Round two."
+        },
+        {
+          "label": "切回 stance 显示自己的句子",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "主动清空后刷新仍为空",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "清空也真的写进了本机",
+          "ok": true,
+          "extra": "\"\""
+        },
+        {
+          "label": "旧造句记录兼容保留",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "键入内容正确显示",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "键入内容已落盘",
+          "ok": true,
+          "extra": "我用 stance 造句"
+        },
+        {
+          "label": "写失败时显示保存失败",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "写失败时绝不显示已保存",
+          "ok": true,
+          "extra": ""
+        }
+      ],
+      "status": "PASS",
+      "problems": [],
+      "errors": []
+    },
+    {
+      "id": "viewport-375",
+      "name": "视口 375×812 听音寻找无泄题",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "steps": [
+        {
+          "label": "答题页正文无单词",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "底部索引收起",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "没有横向溢出",
+          "ok": true,
+          "extra": "overflow=0px"
+        },
+        {
+          "label": "滚到底部也没有答案",
+          "ok": true,
+          "extra": ""
+        }
+      ],
+      "status": "PASS",
+      "problems": [],
+      "errors": []
+    },
+    {
+      "id": "viewport-390",
+      "name": "视口 390×844 听音寻找无泄题",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "steps": [
+        {
+          "label": "答题页正文无单词",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "底部索引收起",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "没有横向溢出",
+          "ok": true,
+          "extra": "overflow=0px"
+        },
+        {
+          "label": "滚到底部也没有答案",
+          "ok": true,
+          "extra": ""
+        }
+      ],
+      "status": "PASS",
+      "problems": [],
+      "errors": []
+    },
+    {
+      "id": "viewport-768",
+      "name": "视口 768×1024 听音寻找无泄题",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "steps": [
+        {
+          "label": "答题页正文无单词",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "底部索引收起",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "没有横向溢出",
+          "ok": true,
+          "extra": "overflow=0px"
+        },
+        {
+          "label": "滚到底部也没有答案",
+          "ok": true,
+          "extra": ""
+        }
+      ],
+      "status": "PASS",
+      "problems": [],
+      "errors": [
+        "requestfailed: http://localhost:3000/scenes/boxing-gym?_rsc=CDtyxEmbYB_pgvIH net::ERR_ABORTED"
+      ]
+    },
+    {
+      "id": "viewport-1440",
+      "name": "视口 1440×900 听音寻找无泄题",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "steps": [
+        {
+          "label": "答题页正文无单词",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "底部索引收起",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "没有横向溢出",
+          "ok": true,
+          "extra": "overflow=0px"
+        },
+        {
+          "label": "滚到底部也没有答案",
+          "ok": true,
+          "extra": ""
+        }
+      ],
+      "status": "PASS",
+      "problems": [],
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI 接口设置（BYOK）· 交付对照页</title>
+<style>
+  :root{
+    --paper:#F7F4EE; --card:#FFFDF8; --ink:#2A2620; --ink2:#5C564C; --ink3:#8B8478;
+    --line:#DED6C6; --line2:#C9C0AE; --accent:#B4552D; --forest:#355E47; --amber:#D08A2C;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"PingFang SC","Noto Sans SC",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:44px 22px 72px}
+  .mono,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
+  h1{font-size:30px;line-height:1.35;margin:10px 0 12px;font-weight:600}
+  .sub{font-size:13.5px;line-height:1.85;color:var(--ink2);max-width:72ch}
+  h2{font-size:15px;margin:42px 0 12px;letter-spacing:.03em}
+  h2 .idx{font-size:12px;color:var(--accent);margin-right:10px;letter-spacing:.16em}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px}
+  .grid{display:grid;gap:12px}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{padding:14px 16px}
+  .stat .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+  .stat .v{font-size:22px;margin-top:6px;font-family:ui-monospace,Menlo,monospace}
+  .stat .h{font-size:11.5px;color:var(--ink3);margin-top:4px;line-height:1.6}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.7}
+  th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:500}
+  .badge{display:inline-block;font-size:11px;letter-spacing:.06em;padding:2px 6px;border-radius:3px;white-space:nowrap}
+  .pass{background:#E7EFE8;color:var(--forest)}
+  .sim{background:#F6EDDC;color:#8A6410}
+  .shot{padding:10px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+  .shot img{width:100%;display:block;border-radius:3px;border:1px solid var(--line)}
+  .shot.cut img{max-height:620px;object-fit:cover;object-position:top}
+  .shot.tall img{max-height:900px;object-fit:cover;object-position:top}
+  .cap{font-size:11.5px;color:var(--ink3);margin-top:8px;line-height:1.65}
+  .cap b{color:var(--ink2);font-weight:500}
+  .note{font-size:12.5px;line-height:1.9;color:var(--ink2);padding:14px 16px}
+  .flag{margin-top:14px;padding:12px 14px;border-left:3px solid var(--accent);background:#FBF0EA;font-size:12.5px;line-height:1.9;color:var(--ink2);border-radius:0 4px 4px 0}
+  a{color:var(--forest)}
+  .links a{display:inline-block;font-size:12.5px;margin:4px 14px 4px 0}
+  .cols{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+  .cols ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.9;color:var(--ink2)}
+  @media (max-width:760px){
+    .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .g2,.cols{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">Settings · BYOK · delivery board · 2026-12-24</div>
+  <h1>AI 接口设置：用自己的 Key，费用自己付</h1>
+  <p class="sub">
+    这一页把「页面长什么样、哪些交互真的跑过、哪些只是本地模拟」分开写清楚。
+    所有截图来自真实浏览器（1440×900 / 390×844 / 360×800），密钥全部是虚拟值，没有调用任何真实模型。
+    <b>页面与交互已实测通过，但不等于模型已经接通。</b>
+  </p>
+
+  <div class="grid g4" style="margin-top:20px">
+    <div class="card stat"><div class="k">浏览器实测</div><div class="v">82 / 82</div><div class="h">三种视口，Console 0、外部请求 0</div></div>
+    <div class="card stat"><div class="k">类型检查</div><div class="v">0 错</div><div class="h">tsc --noEmit + next build</div></div>
+    <div class="card stat"><div class="k">能力判定</div><div class="v">3 项独立</div><div class="h">文本 / 生图 / 识图分开验证</div></div>
+    <div class="card stat"><div class="k">真实模型调用</div><div class="v">0 次</div><div class="h">测试连接为本地模拟，标注「模拟数据」</div></div>
+  </div>
+
+  <h2><span class="idx">01</span>入口与信息层级</h2>
+  <div class="grid g2">
+    <div class="shot"><img src="screenshots/desktop-settings.png" alt="个人设置桌面" />
+      <div class="cap"><b>个人设置（桌面 1440）</b>：新增 01「AI 接口」紧凑入口，显示「未配置 · 只用演示样本」与「去配置」；原 01–05 顺延为 02–06，06「账号与付费」已删除；演示说明改为「使用本机演示素材，不请求你配置的接口」。</div></div>
+    <div class="shot"><img src="screenshots/mobile-390-entry.png" alt="手机子页入口" />
+      <div class="cap"><b>手机 390 子页</b>：返回个人设置、单栏、无第五个 Tab；从「我的」进入，子页不显示底部 Tab 栏。</div></div>
+  </div>
+
+  <h2><span class="idx">02</span>页面本身（桌面与手机）</h2>
+  <div class="grid g2">
+    <div class="shot cut"><img src="screenshots/desktop-ai-initial.png" alt="桌面初始" />
+      <div class="cap"><b>桌面初始</b>：左表单 + 右 300px「模型能力」索引（细线三行），控件高 44px、字段间距 20px，应用按钮墨底纸字。</div></div>
+    <div class="shot tall"><img src="screenshots/mobile-390-ai.png" alt="手机 390 初始" />
+      <div class="cap"><b>手机 390 初始</b>：单栏、左右 16px，能力索引折叠为「模型能力 · 已验证 0/3」，按钮同排 44px 高。</div></div>
+    <div class="shot"><img src="screenshots/mobile-360-form.png" alt="手机 360 表单" />
+      <div class="cap"><b>手机 360</b>：输入框字号 16px，页面 scrollWidth = 360，没有横向滚动；能力索引展开后与表单同栏。</div></div>
+    <div class="shot"><img src="screenshots/desktop-ai-planned.png" alt="未接入服务商" />
+      <div class="cap"><b>未接入服务商</b>：智谱 / OpenAI / DeepSeek 标「计划支持 · 暂未接入」，测试与应用按钮禁用并写明原因。</div></div>
+  </div>
+
+  <h2><span class="idx">03</span>六种能力状态（都可复现）</h2>
+  <table>
+    <thead><tr><th style="width:120px">状态</th><th>页面怎么表现</th><th style="width:170px">怎么复现</th></tr></thead>
+    <tbody>
+      <tr><td>未配置</td><td>灰点 + 「未配置」，摘要不出现；不填 Key 也能用预设场景</td><td>首次进入</td></tr>
+      <tr><td>未验证</td><td>空心点 + 「未验证」；改任何一个字段，旧结果立即回到这个状态</td><td>填写 Key 后不测试</td></tr>
+      <tr><td>验证中</td><td>琥珀点 + 「验证中」，测试按钮禁用，禁止重复点击</td><td>点「测试连接」瞬间</td></tr>
+      <tr><td>已验证</td><td>森林绿点 + 「已验证」，结果行标「模拟数据」</td><td><span class="mono">sk-demo-virtual-ok</span></td></tr>
+      <tr><td>验证失败</td><td>赤陶红点 + 「验证失败」，保留输入并给中文建议</td><td><span class="mono">sk-invalid-demo</span> / <span class="mono">sk-timeout-demo</span> / <span class="mono">sk-limit-demo</span></td></tr>
+      <tr><td>暂未接入</td><td>文字直说，测试与应用禁用；不假装可用</td><td>选智谱 / OpenAI / DeepSeek</td></tr>
+    </tbody>
+  </table>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="shot"><img src="screenshots/desktop-ai-tested.png" alt="已验证" />
+      <div class="cap"><b>已验证</b>：三项分别判定，不靠「填了 Key」或「模型列表可读」；结果标注「模拟数据」。</div></div>
+    <div class="shot"><img src="screenshots/desktop-ai-partial.png" alt="部分可用" />
+      <div class="cap"><b>部分可用</b>：文本通过、生图与识图失败，并提示「可先只配置文本 / 热点可手动标注」。</div></div>
+  </div>
+
+  <h2><span class="idx">04</span>应用、编辑与清除</h2>
+  <div class="grid g2">
+    <div class="shot"><img src="screenshots/desktop-ai-applied.png" alt="应用摘要" />
+      <div class="cap"><b>应用后</b>：脱敏摘要（<span class="mono">sk-d••••l-ok</span>，绝无明文）+ 三能力状态 + 编辑 / 清除凭据；只在本次运行内存生效。</div></div>
+    <div class="shot"><img src="screenshots/mobile-390-applied.png" alt="手机应用摘要" />
+      <div class="cap"><b>手机应用后</b>：摘要与按钮不超屏；编辑后显示「未应用修改」，旧结果立即作废。</div></div>
+  </div>
+  <div class="note card" style="margin-top:12px">
+    清除凭据走二次确认（Esc 可取消），确认文案写明「不会删除已保存的学习场景、单词和复习记录」。
+    多组配置可命名、切换、删除；切换配置与离开页面都会自动重新遮挡密钥。
+    刷新页面后密钥与配置全部消失（测试确认 localStorage / sessionStorage 里没有任何密钥字样）。
+  </div>
+
+  <h2><span class="idx">05</span>快速配置 / 自定义</h2>
+  <div class="grid g2">
+    <div class="shot cut"><img src="screenshots/desktop-ai-custom.png" alt="自定义模式" />
+      <div class="cap"><b>自定义模式</b>：三组可展开，只展开当前编辑项；生图/识图允许「沿用主 Key」，但只在同服务商、同地址、同协议时出现；改域名立即解除沿用并清空该组 Key。</div></div>
+    <div class="shot"><img src="screenshots/mobile-360-custom.png" alt="手机自定义" />
+      <div class="cap"><b>手机自定义</b>：超长 Base URL 不撑破页面（scrollWidth 仍等于屏宽），长文本在控件内部换行。</div></div>
+  </div>
+
+  <h2><span class="idx">06</span>真实 / 模拟 / 未验证，分开写</h2>
+  <div class="cols">
+    <div class="card note">
+      <b>真实做到（浏览器实测）</b>
+      <ul>
+        <li>布局、断点、无横向滚动、按钮不遮挡</li>
+        <li>密钥默认遮挡、显示/隐藏、切换配置与离开页面自动复位</li>
+        <li>状态机六态、修改即失效、迟到响应不覆盖新状态</li>
+        <li>应用只写运行内存、刷新即失效、不写任何浏览器存储</li>
+        <li>凭据沿用规则、换域名解除并可重新确认</li>
+        <li>内部导航往返保留状态、返回个人设置</li>
+        <li>全过程零外部请求、Console 零异常</li>
+      </ul>
+    </div>
+    <div class="card note">
+      <b>模拟（截图标「模拟数据」）</b>
+      <ul>
+        <li>「测试连接 / 单独测试」的成功、部分可用、无效、超时、限流</li>
+        <li>原因：项目当前没有真实的模型测试接口，不做假连通</li>
+      </ul>
+      <b>未验证（不能算通过）</b>
+      <ul>
+        <li>真实服务商鉴权与计费</li>
+        <li>真实文本、生图、识图调用</li>
+        <li>软键盘遮挡（无头浏览器无法真实唤起）</li>
+        <li>Safari / Firefox 兼容性</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="idx">07</span>交付与复验</h2>
+  <div class="card note links">
+    页面：<span class="mono">http://localhost:3000/settings</span>（入口）· <span class="mono">http://localhost:3000/settings/ai</span>（子页）<br />
+    报告：<a href="test-report.md">test-report.md</a>（命令与 82 项分组）<a href="evidence.json">evidence.json</a>（逐项结果，密钥已脱敏）<a href="screenshots/">screenshots/</a><br />
+    改动文件：<span class="mono">src/app/settings/ai/page.tsx</span>（新增）· <span class="mono">src/data/ai-providers.ts</span>（新增）· <span class="mono">src/lib/byok-session.ts</span>（新增）· <span class="mono">src/app/settings/page.tsx</span>（入口与编号）· <span class="mono">tests/byok-settings.e2e.mjs</span>（实测脚本）<br />
+    未改：数据库、后端、推荐、学习记录、四种画风、生成流程；没有部署，没有调用付费模型。
+    <div class="flag">
+      结论：<b>BYOK 设置页已完成并通过浏览器验收（82/82）</b>；模型侧仍是「暂未接入」，测试结果为本地模拟。
+      这两件事分开成立，不把页面完成写成模型已接通。
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

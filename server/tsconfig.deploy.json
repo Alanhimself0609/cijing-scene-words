@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": ".deploy/backend",
+    "rootDir": "src",
+    "baseUrl": ".",
+    "paths": {
+      "@prisma/client": [".deploy/sqlite-client/index"]
+    }
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["tests", "scripts", "prisma", "src/ai/dev-text.ts", "src/ai/dev-image.ts"]
+}

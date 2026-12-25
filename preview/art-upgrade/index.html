@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>词境｜视觉与交互升级看板（本机预览）</title>
+<style>
+  :root{
+    --paper:#f7f4ee; --card:#fffefb; --ink:#25231f; --ink2:#605a51; --ink3:#70695f;
+    --line:#e4ded3; --line2:#cfc7b9; --accent:#b65332; --accent-soft:#f4e2d8;
+    --forest:#365747; --forest-soft:#e6eee6; --blue:#365e73; --blue-soft:#e5eef2;
+    --amber:#8a6224;
+    --serif:"Songti SC","STSong","Noto Serif SC",serif;
+    --en:"Newsreader","Iowan Old Style","Charter",Georgia,serif;
+    --sans:"PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+    --mono:"SF Mono","Menlo",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 24px 80px}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px}
+  .brandline{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .brand{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.1em}
+  .latin{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--ink3);text-transform:uppercase}
+  h1{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.25;margin:14px 0 8px}
+  .lede{max-width:70ch;color:var(--ink2);font-size:14px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .chip{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:2px 8px;font-family:var(--mono);font-size:11px;color:var(--ink2)}
+  section{margin-top:44px}
+  .sechead{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:14px;margin-bottom:16px}
+  .no{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--accent)}
+  .sech{font-family:var(--serif);font-size:21px;font-weight:600}
+  .secnote{margin-left:auto;font-size:12px;color:var(--ink3)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(37,35,31,.05),0 14px 34px -28px rgba(37,35,31,.3)}
+  .card-body{padding:16px}
+  .pair{margin-bottom:30px}
+  .pairhead{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .pagename{font-family:var(--serif);font-size:18px;font-weight:600}
+  .route{font-family:var(--mono);font-size:11px;color:var(--ink3)}
+  .tagline{font-size:12px;color:var(--ink2);margin-left:auto}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .shot{background:#efeae0;border:1px solid var(--line);border-radius:16px;padding:10px}
+  .shot .cap{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--ink2);margin-bottom:8px}
+  .shot .cap b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+  .phone{background:#fff;border-radius:12px;overflow:hidden;border:1px solid #d9d2c5}
+  .phone .scroll{max-height:640px;overflow:auto;scrollbar-width:thin}
+  .phone img{display:block;width:100%;height:auto}
+  .shot.old .cap b{color:var(--ink3)}
+  .shot.new .cap b{color:var(--forest)}
+  .mini{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  .mini figure{margin:0}
+  .mini .ph{border-radius:10px;overflow:hidden;border:1px solid #d9d2c5;background:#fff}
+  .mini .ph .scroll{max-height:420px;overflow:auto}
+  .mini img{display:block;width:100%}
+  .mini figcaption{font-family:var(--mono);font-size:10.5px;color:var(--ink3);margin-top:6px;letter-spacing:.06em}
+  .desk{background:#efeae0;border:1px solid var(--line);border-radius:14px;padding:12px;overflow:auto}
+  .desk img{display:block;width:100%;max-width:1100px;margin:0 auto;border-radius:8px;border:1px solid #d9d2c5}
+  .notes{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink2)}
+  .notes li{margin:6px 0}
+  .notes li b{color:var(--ink);font-weight:600}
+  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .sw{border-radius:10px;border:1px solid var(--line);overflow:hidden;background:var(--card)}
+  .sw .blk{height:60px}
+  .sw .lab{padding:8px 10px;font-size:11.5px;line-height:1.5}
+  .sw .lab strong{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink2);letter-spacing:.06em}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:500;background:#fbf8f2}
+  td.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .ok{color:var(--forest);font-weight:600}
+  .bad{color:#9b4436;font-weight:600}
+  .prompt{background:#fbf8f2;border:1px dashed var(--line2);border-radius:10px;padding:12px 14px;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:#3f3a32;white-space:pre-wrap}
+  .footnote{font-size:12px;color:var(--ink3);margin-top:10px}
+  .badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-family:var(--mono);font-size:10.5px;color:var(--ink2);background:var(--card)}
+  .badge.green{border-color:#c7d6c9;background:var(--forest-soft);color:var(--forest)}
+  .grid2 > .card{height:fit-content}
+  .kv{display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:12.5px;color:var(--ink2)}
+  .kv b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink3);text-transform:uppercase;font-weight:500}
+  @media (max-width:900px){.grid2,.grid3,.shots,.swatches{grid-template-columns:1fr 1fr}.mini{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brandline">
+      <span class="brand">词境</span>
+      <span class="latin">Cijing · Art &amp; Interaction Upgrade</span>
+      <span class="badge green">本机预览 · 未发布</span>
+    </div>
+    <h1>部署前视觉与交互升级看板</h1>
+    <p class="lede">
+      手机端是唯一的主设计基准（390×844 为主，兼顾 375×812 / 430×932）；平板与桌面只做简洁辅助适配。
+      本次只改表达层：存储键名 <span class="latin">sn.*</span> 未动，三处已修 Bug 的判定逻辑与回归契约一字未改。
+    </p>
+    <div class="chips">
+      <span class="chip">品牌：词境｜场景式单词速记</span>
+      <span class="chip">插画：零成本复用 4×3 水彩图集</span>
+      <span class="chip">零付费生图</span>
+      <span class="chip">build 通过</span>
+      <span class="chip">回归 8/8</span>
+      <span class="chip">冒烟 11/11</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="sechead"><span class="no">01</span><span class="sech">升级对比 · 手机主视口</span><span class="secnote">390×844 全页 · 左升级前 / 右升级后</span></div>
+    <p class="lede" style="margin-bottom:18px">六张对比图都按手机 390×844 整页截取，框内可滚动。每对图的右侧是本次交付的样子。</p>
+
+    <div class="pair">
+      <div class="pairhead"><span class="pagename">01 首页</span><span class="route">/</span><span class="tagline">封面先进首屏，输入与标签紧跟其下</span></div>
+      <div class="shots">
+        <div class="shot old"><div class="cap"><b>升级前</b><span>390×844</span></div><div class="phone"><div class="scroll"><img src="before/home-390-full.png" alt="升级前首页" /></div></div></div>
+        <div class="shot new"><div class="cap"><b>升级后</b><span>390×844</span></div><div class="phone"><div class="scroll"><img src="after/home-390-full.png" alt="升级后首页" /></div></div></div>
+      </div>
+    </div>
+
+    <div class="pair">
+      <div class="pairhead"><span class="pagename">02 场景学习</span><span class="route">/scenes/boxing-gym</span><span class="tagline">全景顶到 215px，单手 40px 触控圆</span></div>
+      <div class="shots">
+        <div class="shot old"><div class="cap"><b>升级前</b><span>390×844</span></div><div class="phone"><div class="scroll"><img src="before/scene-390-full.png" alt="升级前场景页" /></div></div></div>
+        <div class="shot new"><div class="cap"><b>升级后</b><span>390×844</span></div><div class="phone"><div class="scroll"><img src="after/scene-390-full.png" alt="升级后场景页" /></div></div></div>
+      </div>
+    </div>
+
+    <div class="pair">
+      <div class="pairhead"><span class="pagename">03 单词墙</span><span class="route">/scenes/boxing-gym/wall</span><span class="tagline">手机 2 列，收藏卡式排版</span></div>
+      <div class="shots">
+        <div class="shot old"><div class="cap"><b>升级前</b><span>390×844</span></div><div class="phone"><div class="scroll"><img src="before/wall-390-full.png" alt="升级前单词墙" /></div></div></div>
+        <div class="shot new"><div class="cap"><b>升级后</b><span>390×844</span></div><div class="phone"><div class="scroll"><img src="after/wall-390-full.png" alt="升级后单词墙" /></div></div></div>
+      </div>
+    </div>
+
+    <div class="pair">
+      <div class="pairhead"><span class="pagename">04 单词详情</span><span class="route">/words/stance</span><span class="tagline">纵向沉浸：插画 → 词头 → 双义 → 联想 → 搭配 → 造句 → 复习</span></div>
+      <div class="shots">
+        <div class="shot old"><div class="cap"><b>升级前</b><span>390×844</span></div><div class="phone"><div class="scroll"><img src="before/word-390-full.png" alt="升级前单词详情" /></div></div></div>
+        <div class="shot new"><div class="cap"><b>升级后</b><span>390×844</span></div><div class="phone"><div class="scroll"><img src="after/word-390-full.png" alt="升级后单词详情" /></div></div></div>
+      </div>
+    </div>
+
+    <div class="pair">
+      <div class="pairhead"><span class="pagename">05 场景收藏馆</span><span class="route">/library</span><span class="tagline">真实进度优先，空记录才回落「示例」</span></div>
+      <div class="shots">
+        <div class="shot old"><div class="cap"><b>升级前</b><span>390×844</span></div><div class="phone"><div class="scroll"><img src="before/library-390-full.png" alt="升级前收藏馆" /></div></div></div>
+        <div class="shot new"><div class="cap"><b>升级后</b><span>390×844</span></div><div class="phone"><div class="scroll"><img src="after/library-390-full.png" alt="升级后收藏馆" /></div></div></div>
+      </div>
+    </div>
+
+    <div class="pair">
+      <div class="pairhead"><span class="pagename">06 复习页</span><span class="route">/review</span><span class="tagline">标题与队列数量对齐，评价写回本机</span></div>
+      <div class="shots">
+        <div class="shot old"><div class="cap"><b>升级前</b><span>390×844</span></div><div class="phone"><div class="scroll"><img src="before/review-390-full.png" alt="升级前复习页" /></div></div></div>
+        <div class="shot new"><div class="cap"><b>升级后</b><span>390×844</span></div><div class="phone"><div class="scroll"><img src="after/review-390-full.png" alt="升级后复习页" /></div></div></div>
+      </div>
+    </div>
+
+    <div class="sechead" style="border-top:none;margin-top:26px"><span class="sech" style="font-size:16px">375 与 430 的首屏走查</span><span class="secnote">封面底边与 TabBar 之间没有任何遮挡</span></div>
+    <div class="mini">
+      <figure><div class="ph"><div class="scroll"><img src="after/home-375-fold.png" alt="首页 375" /></div></div><figcaption>HOME · 375×812</figcaption></figure>
+      <figure><div class="ph"><div class="scroll"><img src="after/home-430-fold.png" alt="首页 430" /></div></div><figcaption>HOME · 430×932</figcaption></figure>
+      <figure><div class="ph"><div class="scroll"><img src="after/scene-375-fold.png" alt="场景 375" /></div></div><figcaption>SCENE · 375×812</figcaption></figure>
+      <figure><div class="ph"><div class="scroll"><img src="after/scene-430-fold.png" alt="场景 430" /></div></div><figcaption>SCENE · 430×932</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><span class="no">02</span><span class="sech">桌面辅助适配</span><span class="secnote">1440×900 · 只做简洁双栏，不堆第二套逻辑</span></div>
+    <div class="desk"><img src="after/home-1440-fold.png" alt="首页 1440" /></div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="desk"><img src="after/scene-1440-fold.png" alt="场景 1440" /></div>
+      <div class="desk"><img src="after/wall-1440-fold.png" alt="单词墙 1440" /></div>
+    </div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="desk"><img src="after/word-1440-fold.png" alt="详情 1440" /></div>
+      <div class="desk"><img src="after/library-1440-fold.png" alt="收藏馆 1440" /></div>
+    </div>
+    <p class="footnote">桌面端沿用了同一套 tokens 与组件：首页 46 / 54 不对称双栏；场景全景居中限宽 920px（保证双义切换不被挤出首屏）；单词墙 4 列；详情页插画列与文字列并排。</p>
+  </section>
+
+  <section>
+    <div class="sechead"><span class="no">03</span><span class="sech">逐页改动说明</span><span class="secnote">只改表达层，功能与键名不动</span></div>
+    <div class="grid2">
+      <div class="card"><div class="card-body">
+        <p class="pagename">首页</p>
+        <ul class="notes">
+          <li>手机首屏顺序改为：<b>封面 → 进入学习 → 一句话输入 → 4×2 兴趣标签 → 全宽创建按钮</b>，封面底边停在 420px 以内。</li>
+          <li>「今日复习 / 我的场景收藏」接在下方，读真实 <b>sn.progress</b>；没有记录时标「示例」。</li>
+          <li>删掉「12 词 / 600 字」这类装饰性静态数字，只留输入计数与真实掌握数。</li>
+          <li>桌面 46/54 双栏：左输入、右封面，封面图上叠一条深色图注条，读起来像杂志封面。</li>
+        </ul>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <p class="pagename">场景学习页</p>
+        <ul class="notes">
+          <li>顶部压成一行：返回 / 收藏 / 单词墙；全景画布顶端距视口 <b>215px</b>（375 / 390 / 430 实测一致）。</li>
+          <li>主模式改为森林绿全宽分段选择器；双义切换挪到<b>画布下方</b>做下划线式（场景义赤陶橙 / 考试义墨水蓝）。</li>
+          <li>热点四态：默认细墨描边 + 微透暖白底 → 悬停赤陶橙 → 选中高亮 → 已掌握森林绿。</li>
+          <li>圆点 18–20px，<b>触控圆 40px</b>；密集区（guard / counter / stance）重排锚点，圆心两两 ≥23px，点圆点必然命中自己的词。</li>
+          <li>手机点一次出紧凑释义卡并自动发音，再点进详情；点空白收起；支持双指缩放 + 放大后单指拖动。</li>
+          <li>动作特写改为紧凑三列，图来自同一套图集第 3/4/5 格；新增真实 12 格词汇进度。</li>
+          <li>支持 <b>?focus=&lt;wordId&gt;</b>：从详情点插画回来，自动高亮并展开那个词。</li>
+        </ul>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <p class="pagename">单词墙</p>
+        <ul class="notes">
+          <li>2 列（手机）/ 3 列（平板）/ 4 列（桌面），插画区约占卡高 55%，四周留安全边距。</li>
+          <li>卡面元素齐了：编号、右上独立收藏、图集插画、词头、音标、独立发音、● 场景义（赤陶橙）、● 考试义（墨水蓝）、底部四格阶段印记。</li>
+          <li>整卡铺一层透明链接进详情；发音与收藏按钮浮在上层，不会误触。</li>
+          <li>长单词与长释义按 2 行截断并允许断词；桌面悬停上浮 3px、插画放大 1.04 倍。</li>
+        </ul>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <p class="pagename">单词详情</p>
+        <ul class="notes">
+          <li>严格按顺序：插画（点击回 <b>/scenes/boxing-gym?focus=id</b>）→ 词头/音标/单组发音 → 场景义 → 考试义 → 纸条联想 → 搭配 → 造句 → 复习评价。</li>
+          <li>删掉每个释义卡里重复的例句发音按钮，例句只留一处清晰喇叭。</li>
+          <li>例句里的目标词自动加色高亮；遮罩换成和纸胶带斜纹，揭晓后平滑淡出。</li>
+          <li>造句的即时落盘、刷新/切词兜底、失败提示原样保留；海报面板未动。</li>
+          <li>新增「忘了 / 模糊 / 记得」单手评价，写进 <b>sn.progress</b>，首页、单词墙、收藏馆同时联动。</li>
+        </ul>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <p class="pagename">收藏馆 &amp; 复习</p>
+        <ul class="notes">
+          <li>收藏馆展示真实封面、中英文名、锁定画风、考纲目标、12 格进度、最近学习时间与继续入口。</li>
+          <li>12/12 掌握时出现一枚克制完成印章；筛选出来的空列表有自然空状态。</li>
+          <li>复习页标题改为按 <b>REVIEW_QUEUE.length</b> 计算（原来是写死 3 与 6 打架）。</li>
+          <li>每张卡的评分都写进 sn.progress，联动三处进度。</li>
+        </ul>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <p class="pagename">create 三页 &amp; settings</p>
+        <ul class="notes">
+          <li>按确认口径只继承设计系统：新 tokens、字体栈、圆角、间距、品牌文案，<b>不重排布局</b>。</li>
+          <li>设置页「关于拾词 / Scene Notes」改为「关于词境」，版本号 v0.3 · 本机预览版。</li>
+          <li>导出侧页眉与落款改成「词境」，整套图卡墙新增一行落款。</li>
+        </ul>
+      </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><span class="no">04</span><span class="sech">色板与组件规范</span><span class="secnote">全部收敛进 globals.css tokens</span></div>
+    <div class="swatches">
+      <div class="sw"><div class="blk" style="background:#f7f4ee"></div><div class="lab"><strong>--c-paper</strong>#F7F4EE 页面底</div></div>
+      <div class="sw"><div class="blk" style="background:#fffefb"></div><div class="lab"><strong>--c-card</strong>#FFFEFB 卡片</div></div>
+      <div class="sw"><div class="blk" style="background:#25231f"></div><div class="lab"><strong>--c-ink</strong>#25231F 主文字</div></div>
+      <div class="sw"><div class="blk" style="background:#70695f"></div><div class="lab"><strong>--c-ink-3</strong>#70695F 辅助（≈5:1）</div></div>
+      <div class="sw"><div class="blk" style="background:#b65332"></div><div class="lab"><strong>--c-accent</strong>#B65332 赤陶橙 · 场景义</div></div>
+      <div class="sw"><div class="blk" style="background:#365747"></div><div class="lab"><strong>--c-forest</strong>#365747 森林绿 · 主按钮</div></div>
+      <div class="sw"><div class="blk" style="background:#365e73"></div><div class="lab"><strong>--c-ink-blue</strong>#365E73 墨水蓝 · 考试义</div></div>
+      <div class="sw"><div class="blk" style="background:#e4ded3"></div><div class="lab"><strong>--c-line</strong>#E4DED3 边框</div></div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card"><div class="card-body">
+        <div class="kv">
+          <b>字体</b><span>英文大标题 Newsreader → Fraunces → Iowan Old Style → Georgia；中文标题宋体；正文苹方/思源黑体；编号与音标等宽。</span>
+          <b>手机字号</b><span>首页主标 27 / 场景标题 22 / 详情词头 38 / 词卡标题 18 / 正文 15–15.5 / 辅助 10.5–12.5</span>
+          <b>桌面字号</b><span>首页主标 44 / 场景标题 32 / 详情词头 52 / 词卡标题 20 / 正文 15–17</span>
+          <b>圆角</b><span>主卡 12–14、按钮 8–10、小组件 4–6</span>
+          <b>触控</b><span>主按钮 44px、列表项 36–40px、底部 TabBar 之上 pad-tabbar = 84px + safe-area</span>
+          <b>动效</b><span>按钮 140ms、悬停 200ms、展开 240ms、切页 260ms；prefers-reduced-motion 全关</span>
+        </div>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <p class="pagename" style="font-size:15px">热点四态</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--ink2)">
+          <span class="badge">默认 · 墨描边 15%</span>
+          <span class="badge" style="border-color:#e3b5a4;background:var(--accent-soft);color:var(--accent)">悬停 · 赤陶橙</span>
+          <span class="badge" style="border-color:#c7d6c9;background:var(--forest-soft);color:var(--forest)">已掌握 · 森林绿</span>
+          <span class="badge" style="border-color:#d6b0a8;color:#9b4436">答错 · 短暂红闪</span>
+        </div>
+        <p class="footnote" style="margin-top:14px">圆点 18–20px（桌面 20–22px），触控圆 40px 固定，缩放画布时圆点按 1/scale 反向缩放，保持手感一致。</p>
+        <p class="footnote">明确禁用：紫蓝渐变、赛博发光、过度玻璃拟态、满屏胶囊标签、重复进度条、密集统计卡。</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><span class="no">05</span><span class="sech">插画资产统一（零成本）</span><span class="secnote">同一套水彩，贯穿全景 / 特写 / 单词墙 / 导出</span></div>
+    <div class="grid2">
+      <div class="card"><div class="card-body">
+        <div class="kv">
+          <b>源图</b><span>.design-preview/boxing-v3/boxing-12-icons-grid.jpg（1152×864，493 KB）</b></span>
+          <b>产出</b><span>public/mock/atlas/boxing-atlas.jpg · 1152×864 · <span class="ok">158,780 B</span>（sips 质量 70，≤220KB 达标）</span>
+          <b>单格</b><span>288×288，12 格顺序与 boxing.ts 的 index 1–12 完全一致（ring → strike）</span>
+          <b>引用</b><span>SCENE.atlas 指向 jpg；单词墙与导出都经 sceneAssets(style).atlas 取图</span>
+          <b>动作特写</b><span>jab=03 / dodge=04 / hook=05 直接切图集同一格，画风不再割裂</span>
+          <b>停用</b><span>boxing-atlas.svg 与 actions/*.svg 保留在仓库但不再被引用（不删文件，清单见 07）</span>
+        </div>
+      </div></div>
+      <div class="card"><div class="card-body" style="padding:10px">
+        <img src="../../.design-preview/boxing-v3/boxing-12-icons-grid.jpg" alt="4×3 水彩图集" style="display:block;width:100%;border-radius:8px;border:1px solid var(--line)" />
+        <p class="footnote" style="padding:0 4px">就是这张 4×3：第一格围绳、第十二格钟声前的那一记重拳。前端按像素裁切，每格可独立微调 crop。</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><span class="no">06</span><span class="sech">回归与构建</span><span class="secnote">同一台机器 · 同一开发服 · 2026-12-24</span></div>
+    <table>
+      <thead><tr><th>检查项</th><th>命令</th><th>结果</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>类型</td><td class="num">npx tsc --noEmit</td><td class="ok">0 error</td><td>全量类型检查通过</td></tr>
+        <tr><td>三 Bug 回归</td><td class="num">npm run test:bugfix</td><td class="ok">8 / 8 PASS</td><td>泄题、连点、造句落盘，含 375/390/768/1440 四视口</td></tr>
+        <tr><td>其他功能冒烟</td><td class="num">npm run test:smoke</td><td class="ok">11 / 11 PASS，issues 0</td><td>双义、气泡、进详情、滚动还原、动作链、12 格图、12 入口、遮罩、收藏、加复习、海报下载</td></tr>
+        <tr><td>生产构建</td><td class="num">npm run build</td><td class="ok">成功</td><td>11 条路由全部产出，首屏 JS 共享包 103 kB</td></tr>
+        <tr><td>契约文本</td><td class="num">grep 关键按钮 / aria</td><td class="ok">一字未改</td><td>自由浏览 · 听音寻找 · 动作连贯 · 考试延伸义 · 遮罩：关 · 点击揭晓答案 · 听音寻找：点这个位置判断（9） · 点这张特写判断（3） · 点击进入这个词 · role="img"</td></tr>
+      </tbody>
+    </table>
+    <p class="footnote">首次跑冒烟时出现过两处红：悬停气泡在 headless 环境被判成「粗指针」、阶段印记也带了 role="img" 把 12 格图检查带偏；已分别改成 <span class="latin">pointer: coarse</span> 判定与去掉印记的 role，复跑全绿。</p>
+  </section>
+
+  <section>
+    <div class="sechead"><span class="no">07</span><span class="sech">其余三套画风：待补素材与无字 Prompt</span><span class="secnote">接口已留好，素材未生成</span></div>
+    <p class="lede">四种画风只在生成前选一次，生成后永久锁定。每套需要 <b>1 张全景 + 1 张 4×3 图集（12 格）+ 3 张动作特写</b>，共 5 张。新画风只要填 <span class="latin">SceneStyle.atlas</span> 与 <span class="latin">actionAssets</span>，前端、单词墙、导出会自动跟随。</p>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card"><div class="card-body">
+        <p class="pagename">02 寻物墨稿 · Hunt Ink</p>
+        <ul class="notes"><li>待补：全景 1 张（黑白墨线，可藏 9 个可点物体）、图集 12 格、动作 3 张。</li><li>建议尺寸与首发一致：全景 1344×756；图集 1152×864（每格 288×288）。</li></ul>
+        <div class="prompt">Black ink line drawing, no text, no letters.
+Panorama: a small boxing gym seen from one corner, dense hand-drawn ink lines, half-tone dot shading only in three or four spots, nine clearly separable objects (ring rope, corner post, guard position, counter punch, canvas floor, round bell, hand wraps, strike bag, stance feet).
+Grid: 4x3 atlas of 12 separate ink drawings on white, one object per cell, same order ring, guard, jab, dodge, hook, counter, canvas, corner, stance, round, wrap, strike.
+Close-ups: three square ink drawings of jab, dodge, hook with motion lines, still no text.</div>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <p class="pagename">03 手作陶土 · Clay Diorama</p>
+        <ul class="notes"><li>待补：全景 1 张（3D 微缩模型感）、图集 12 格、动作 3 张。</li><li>材质统一：哑光陶土、暖灰底、轻微手捏痕迹。</li></ul>
+        <div class="prompt">Handmade clay diorama, matte terracotta and warm grey, soft studio light, no text, no letters.
+Panorama: isometric miniature boxing gym made of clay, ring ropes and corner posts as separate clay pieces, nine objects readable at a glance.
+Grid: 4x3 atlas of 12 individual clay objects on warm grey background, same order ring, guard, jab, dodge, hook, counter, canvas, corner, stance, round, wrap, strike.
+Close-ups: three square clay figures for jab, dodge and hook, slight thumb marks, no text.</div>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <p class="pagename">04 暖阳像素 · Warm Pixel</p>
+        <ul class="notes"><li>待补：全景 1 张（等距像素场景）、图集 12 格、动作 3 张。</li><li>色板克制：暖黄、砖红、墨绿、青蓝四点色，不用高饱和霓虹。</li></ul>
+        <div class="prompt">Warm-toned isometric pixel art, 32-color palette, no text, no letters, no UI elements.
+Panorama: a small boxing gym as an isometric pixel scene, warm afternoon light, nine objects clearly placed on a clean pixel grid.
+Grid: 4x3 atlas of 12 pixel objects on cream background, same order ring, guard, jab, dodge, hook, counter, canvas, corner, stance, round, wrap, strike.
+Close-ups: three square pixel frames showing jab, dodge, hook, two-to-three frame motion hint, no text.</div>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <p class="pagename">停用与保留清单</p>
+        <ul class="notes">
+          <li><b>不再引用</b>：public/mock/atlas/boxing-atlas.svg（10.5 KB 几何简笔）、public/mock/actions/jab.svg、dodge.svg、hook.svg（2.7–3.0 KB 火柴人）。</li>
+          <li><b>按规则未删除</b>，如要清理由你点头；删除前会先出清单。</li>
+          <li>数据侧改动：新增 <span class="latin">SceneStyle.atlas / actionAssets / ready</span> 与 <span class="latin">sceneAssets()</span>；<span class="latin">ActStep.atlasIndex</span>；四个密集热点的 anchor 轻微重排（只为把 40px 触控圆拉开，语义与热区不变）。</li>
+        </ul>
+      </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><span class="no">08</span><span class="sech">部署准备状态</span><span class="secnote">等你确认后再发布</span></div>
+    <table>
+      <thead><tr><th>项目</th><th>状态</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td>品牌残留</td><td class="ok">清零</td><td>src/ 内已无「拾词 / Scene Notes」，用户可见界面全是「词境」</td></tr>
+        <tr><td>存储键名</td><td class="ok">未动</td><td>sn.words.sentences / favourite / addedReview / sn.scene.view.* 全部沿用；新增 sn.progress</td></tr>
+        <tr><td>三处 Bug 修复</td><td class="ok">保留</td><td>答案隐藏、连点锁、造句即时落盘，逻辑与会话恢复位置均未改</td></tr>
+        <tr><td>构建</td><td class="ok">通过</td><td>npm run build 无报错；dev 服务重新起在 :3000，页面 200</td></tr>
+        <tr><td>发布</td><td class="bad">未执行</td><td>没有部署、没有对外发布、没有任何付费接口调用</td></tr>
+        <tr><td>已知取舍</td><td>需你知会</td><td>①单格 288px，详情页桌面 380px 宽会轻度放大；②桌面正文保持满宽（未再收窄阅读栏）；③进度空窗期用示例数据并如实标注</td></tr>
+      </tbody>
+    </table>
+    <p class="footnote">下一步只有三件事可选：A 就这样发布；B 先补 02/03/04 三套素材再说；C 继续打磨某几页（告诉我是哪几页即可）。</p>
+  </section>
+
+  <footer style="margin-top:52px;border-top:1px solid var(--line);padding-top:18px;font-size:12px;color:var(--ink3)">
+    词境｜场景式单词速记 · 升级看板 · 生成于本机 · 所有截图均为真实页面渲染（Playwright，deviceScaleFactor 2）
+  </footer>
+</div>
+</body>
+</html>

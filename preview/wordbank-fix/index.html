@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>词库整改 · 验收看板（P0×1 / P1×8 / P2×3）</title>
+<style>
+  :root{
+    --paper:#F7F4EE; --card:#FFFDF8; --ink:#2A2620; --ink2:#5C564C; --ink3:#8B8478;
+    --line:#DED6C6; --accent:#B4552D; --forest:#355E47; --amber:#D08A2C;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"PingFang SC","Noto Sans SC",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:44px 22px 72px}
+  .mono,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
+  h1{font-size:30px;line-height:1.3;margin:10px 0 10px;font-weight:600}
+  .sub{font-size:14px;line-height:1.85;color:var(--ink2);max-width:70ch}
+  h2{font-size:15px;margin:44px 0 10px;letter-spacing:.03em}
+  h2 .idx{font-size:12px;color:var(--accent);margin-right:10px;letter-spacing:.16em}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px}
+  .grid{display:grid;gap:12px}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{padding:14px 16px}
+  .stat .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+  .stat .v{font-size:24px;margin-top:6px;font-family:ui-monospace,Menlo,monospace}
+  .stat .h{font-size:11.5px;color:var(--ink3);margin-top:4px;line-height:1.6}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.7}
+  th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:500}
+  .badge{display:inline-block;font-size:11px;letter-spacing:.08em;padding:2px 6px;border-radius:3px;white-space:nowrap}
+  .pass{background:#E7EFE8;color:var(--forest)}
+  .part{background:#F6EDDC;color:#8A6410}
+  .shot{padding:10px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+  .shot img{width:100%;display:block;border-radius:3px;border:1px solid var(--line)}
+  .shot.wide img{max-height:520px;object-fit:cover;object-position:top}
+  .cap{font-size:11.5px;color:var(--ink3);margin-top:8px;line-height:1.6}
+  .cap b{color:var(--ink2);font-weight:500}
+  .note{font-size:12.5px;line-height:1.9;color:var(--ink2);padding:14px 16px}
+  a{color:var(--forest)}
+  .links a{display:inline-block;font-size:12.5px;margin:4px 14px 4px 0}
+  .flag{margin-top:14px;padding:12px 14px;border-left:3px solid var(--accent);background:#FBF0EA;font-size:12.5px;line-height:1.9;color:var(--ink2);border-radius:0 4px 4px 0}
+  @media (max-width:720px){
+    .g4,.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    table{font-size:12px}
+    th,td{padding:8px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">Wordbank · DB stage · fix board · 2026-12-24</div>
+  <h1>词库阶段整改看板<br />1 项 P0、8 项 P1、3 项 P2 的修复与实测</h1>
+  <p class="sub">
+    这页只放两件事：<b>改前什么样、改后什么样</b>，以及<b>真实跑出来的结果</b>。
+    所有数字来自本轮实际命令与浏览器实测（后端 19 项、150 组矩阵、浏览器 52 项），不是代码推断。
+    <b>本轮不宣布产品最终验收通过</b>，是否达标交给独立验收机器人第二轮判定。
+  </p>
+
+  <h2><span class="idx">01</span>数据库有没有被改坏</h2>
+  <div class="grid g4">
+    <div class="card stat"><div class="k">词条</div><div class="v">11,370</div><div class="h">改前备份同为 11,370</div></div>
+    <div class="card stat"><div class="k">场景-词关联</div><div class="v">1,573</div><div class="h">改前备份同为 1,573</div></div>
+    <div class="card stat"><div class="k">场景 / 考试</div><div class="v">30 / 5</div><div class="h">数量未变，未新增或删除</div></div>
+    <div class="card stat"><div class="k">人工核定释义</div><div class="v">13</div><div class="h">只加字段，不覆盖原释义</div></div>
+  </div>
+  <div class="note card" style="margin-top:12px">
+    整改前已用 <span class="mono">pg_dump</span> 全库备份到 <span class="mono">server/.backup/pre-fix-20261224.sql</span>（20MB）。
+    新增的只有 3 个场景释义字段（核定中文 / 来源 / 审核状态），旧数据一行没重写；<b>学习记录表 0 行、本轮没有任何写入动作</b>，
+    导入类测试全部跑在隔离库 <span class="mono">cijing_wordbank_test</span>。要回滚直接 `psql -d cijing_wordbank &lt; 备份文件`。
+  </div>
+
+  <h2><span class="idx">02</span>12 项问题：修了什么，怎么证明</h2>
+  <table>
+    <thead><tr><th style="width:64px">编号</th><th style="width:200px">问题</th><th>大白话说明 + 实测证据</th><th style="width:78px">状态</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">P0-1</td><td>锁定后换词出现重复</td>
+        <td>换词曾经把「锁定的词」也当候选塞回来，才会重复、才会报重复 key。现在换词会排掉已选、锁定、被替换、已掌握、近期推过；后端兜底，前端再拦一道。实测：锁 0/1/3/11 个换词候选交集都是 0，连续换 20 次 0 重复。</td>
+        <td><span class="badge pass">已修复</span></td></tr>
+      <tr><td class="mono">P1-1</td><td>管理页裁切 / 手机横向溢出</td>
+        <td>桌面表格改成「卡片内自己横向滚」，第五列能看到；手机换成一行一条的卡片。实测页面宽度：1440→1440、390→390、360→360，页面本身不横滑。</td>
+        <td><span class="badge pass">已修复</span></td></tr>
+      <tr><td class="mono">P1-2</td><td>页面与报告出现 [object Object]</td>
+        <td>缺口数据本来是对象，被直接拼成字符串。现在按「单词 + 原因」拆开显示，报告同步重生成。实测管理页全文无 [object Object]，12 条缺口形如「quadcopter —— ECDICT 原文中也未找到该拼写」。</td>
+        <td><span class="badge pass">已修复</span></td></tr>
+      <tr><td class="mono">P1-3</td><td>拳击馆热点编号 / 位置错</td>
+        <td>编号原来取数据下标，现在等于当前列表第几位（guard 在第 2 位就显示 02），换词/重推/切考试都会跟着更新；只用全景图坐标，图片按原比例 1344×756 展示不裁切；本图没有热点的词单独列，不编坐标。实测逐条比对错位 0。</td>
+        <td><span class="badge pass">已修复</span></td></tr>
+      <tr><td class="mono">P1-4</td><td>断线降级 / 重连异常</td>
+        <td>断线不再假装成功；页面出现「词库没连上，显示的是演示样本」横幅，标题也改成「演示样本 · 词库未连接」，不会编程标题配拳击词；不能用的按钮全部禁用；点「重新连接」不刷新就回到真实词库。实测拦截接口模拟断线全部符合，恢复后 12 个真实词。</td>
+        <td><span class="badge pass">已修复</span></td></tr>
+      <tr><td class="mono">P1-5</td><td>管理令牌输入与缓存</td>
+        <td>输入框变密码框；先验证成功才存会话缓存，失败立刻清掉并提示「上次令牌已失效」；退出清缓存；令牌不出现在地址栏、日志、报告里。实测错误令牌被拒 + 缓存为空，退出后缓存为空。</td>
+        <td><span class="badge pass">已修复</span></td></tr>
+      <tr><td class="mono">P1-6</td><td>手机看不到考试标签 / 没入口</td>
+        <td>手机词卡直接把标签写出来（12/12 可见）；锁定和换词按钮 40px 高好点；顶部栏加「词库」入口，底部仍是原来的 4 个 Tab，没有加第 5 个。实测 390 与 360 都通过，入口可跳转。</td>
+        <td><span class="badge pass">已修复</span></td></tr>
+      <tr><td class="mono">P1-7</td><td>换词弹窗与 Toast 出屏</td>
+        <td>根因是页面入场动画的 transform 让 fixed 定位认错了父级。现在弹窗和 Toast 都挂到 body 上（Portal），并按视口居中；Esc、点空白都能关；入场动画保留。实测桌面 368+196≤900，手机 390 是 321+234≤844，360 是 299+234≤800。</td>
+        <td><span class="badge pass">已修复</span></td></tr>
+      <tr><td class="mono">P1-8</td><td>快速切换场景串词</td>
+        <td>旧请求晚到会覆盖新场景。现在每次请求带序号，晚到的旧结果直接丢弃；切场景同时清旧锁定、关换词弹窗。实测游泳/编程来回快切 20 次，最后 12 个词全部属于编程，越界 0。</td>
+        <td><span class="badge pass">已修复</span></td></tr>
+      <tr><td class="mono">P2-1</td><td>favicon.ico 404</td>
+        <td>本地生成了一个 32×32 品牌图标（绿底米色圆环 + 橙点），不引外链。实测 /favicon.ico 返回 200。</td>
+        <td><span class="badge pass">已修复</span></td></tr>
+      <tr><td class="mono">P2-2</td><td>全锁了还能重推</td>
+        <td>12 个全锁后重推按钮直接禁用并提示「先解锁一个」，点了也不发请求。实测锁 12/12 后按钮 disabled，请求数 0 → 0。</td>
+        <td><span class="badge pass">已修复</span></td></tr>
+      <tr><td class="mono">P2-3</td><td>场景中文释义错（punch→打洞器 等）</td>
+        <td>根因是中文按词性顺序套到英文义项，顺序错位。现在给「场景」单独的释义字段，不覆盖词条原释义；拳击 13 条按英文定义人工核定（punch 用拳击打、guard 防守、coach 教练…），其余 1560 条标「待审」并在界面写明不编造。清单见 scene-gloss-review.md。</td>
+        <td><span class="badge part">部分修复</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="idx">03</span>改前 / 改后（真实浏览器截图）</h2>
+  <div class="grid g2">
+    <div class="shot wide"><img src="screenshots/before-wordbank-1440.png" alt="改前桌面" />
+      <div class="cap"><b>改前 · 桌面 1440</b>：换词候选会混进锁定词，热点编号与列表不对应。</div></div>
+    <div class="shot wide"><img src="screenshots/desktop-wordbank-1440.png" alt="改后桌面" />
+      <div class="cap"><b>改后 · 桌面 1440</b>：12 个词无重复，热点 01–12 与列表序号对齐，比例 1344×756 不裁切。</div></div>
+
+    <div class="shot"><img src="screenshots/before-wordbank-390.png" alt="改前手机" />
+      <div class="cap"><b>改前 · 手机 390</b>：看不到具体考试标签，页面被撑宽。</div></div>
+    <div class="shot"><img src="screenshots/mobile-390-wordbank.png" alt="改后手机" />
+      <div class="cap"><b>改后 · 手机 390</b>：scrollWidth=390 不横滑，12 个词卡都显示具体标签，按钮 67×40。</div></div>
+
+    <div class="shot"><img src="screenshots/before-offline.png" alt="改前断线" />
+      <div class="cap"><b>改前 · 断线</b>：仍会走成功路径提示，离线没有明确标识。</div></div>
+    <div class="shot"><img src="screenshots/desktop-offline.png" alt="改后断线" />
+      <div class="cap"><b>改后 · 断线</b>：明确「演示样本」横幅 + 标题同步 + 禁用不可用按钮 + 重新连接。</div></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:12px">
+    <div class="shot"><img src="screenshots/desktop-swap-dialog.png" alt="换词弹窗" />
+      <div class="cap"><b>换词弹窗</b>（Portal 到 body）：完整落在视口内，候选与当前 12 词零交集。</div></div>
+    <div class="shot"><img src="screenshots/desktop-admin-1440.png" alt="管理页桌面" />
+      <div class="cap"><b>管理页 1440</b>：无 [object Object]，来源表在卡片内独立横向滚动，第五列可达。</div></div>
+    <div class="shot"><img src="screenshots/mobile-360-admin.png" alt="管理页 360" />
+      <div class="cap"><b>管理页 360</b>：改信息卡片，scrollWidth=360，字段全可见。</div></div>
+    <div class="shot"><img src="screenshots/desktop-all-locked.png" alt="全锁" />
+      <div class="cap"><b>锁满 12 个</b>：重推按钮禁用，提示先解锁；不会发无意义请求。</div></div>
+  </div>
+
+  <h2><span class="idx">04</span>自动化测试实跑结果</h2>
+  <div class="grid g4">
+    <div class="card stat"><div class="k">后端测试</div><div class="v">19 / 19</div><div class="h">原 9 项 + 本轮 10 项，含隔离库幂等</div></div>
+    <div class="card stat"><div class="k">150 组矩阵</div><div class="v">150 / 150</div><div class="h">30 场景 × 5 考试：数量、重复、归属、标签、结构</div></div>
+    <div class="card stat"><div class="k">浏览器实测</div><div class="v">52 / 52</div><div class="h">1440×900 / 390×844 / 360×800</div></div>
+    <div class="card stat"><div class="k">构建与类型</div><div class="v">0 错</div><div class="h">前端 tsc、后端 tsc、next build 全通过</div></div>
+  </div>
+  <div class="note card" style="margin-top:12px">
+    Console 与 Network：正常用例错误 <b>0</b>；管理页故意用错令牌产生的 <b>401</b> 已单独标成「预期错误」；
+    断线用例是主动拦截请求模拟出来的 3 条资源失败，也单独归类。150 组里有 12 组存在场景释义缺口（共 16 个词），已如实列入待审，没有编造。
+  </div>
+
+  <h2><span class="idx">05</span>还没解决的，直接说</span></h2>
+  <div class="card note">
+    <b>1. 场景释义只人工核定了拳击 13 条。</b>其余标「待审」，界面明确写不编造；首批 360 条口径里已核 9、待审 351、无中文 4。<br />
+    <b>2. 热点图只有拳击馆一张全景图。</b>其它场景没有图也没有可核验坐标，只标「理论上可画」，不伪造。<br />
+    <b>3. 考试标签仍是候选级。</b>来自 ECDICT 词表，`verified=false`，没有真题频率，不能当真题高频用。<br />
+    <b>4. 16 个场景关联词不足 50。</b>候选不够时返回真实数量并说明，不填充。<br />
+    完整清单与影响范围见 <a href="remaining-issues.md">remaining-issues.md</a>。
+  </div>
+
+  <h2><span class="idx">06</span>怎么看、怎么复验</h2>
+  <div class="card note links">
+    本地预览：<span class="mono">http://localhost:3000/wordbank</span>（词库工作台）· <span class="mono">http://localhost:3000/admin</span>（管理页，需 server/.env 的管理令牌）<br />
+    后端接口：<span class="mono">http://127.0.0.1:4000/api/v1/health</span><br />
+    报告：<a href="fix-report.md">fix-report.md</a>（逐项根因/改法）<a href="regression-report.md">regression-report.md</a>（命令与结果）<a href="scene-gloss-review.md">scene-gloss-review.md</a>（释义审核清单）<a href="remaining-issues.md">remaining-issues.md</a><br />
+    数据与证据：<a href="matrix.csv">matrix.csv</a>（150 组）<a href="evidence.json">evidence.json</a>（脱敏测试证据）<a href="screenshots/">screenshots/</a>（改前改后截图）
+    <div class="flag">
+      服务保持运行，等待独立产品验收机器人第二轮验收。本轮结论：<b>11 项已修复 + 1 项部分修复，测试全部实跑</b>；
+      不自行宣布最终验收通过，也不把未测项写成通过。
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

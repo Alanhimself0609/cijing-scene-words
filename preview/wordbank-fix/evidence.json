@@ -1,0 +1,409 @@
+{
+  "generatedAt": "2026-12-24T08:42:38.737Z",
+  "web": "http://localhost:3000",
+  "api": "http://127.0.0.1:4000",
+  "summary": {
+    "total": 52,
+    "pass": 52,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "id": "desktop-initial",
+      "name": "首屏推荐 12 个词",
+      "pass": true,
+      "detail": "12 个：glove, guard, punch, hook…",
+      "expectedError": false
+    },
+    {
+      "id": "desktop-initial",
+      "name": "列表无重复",
+      "pass": true,
+      "detail": "唯一 12/12",
+      "expectedError": false
+    },
+    {
+      "id": "desktop-initial",
+      "name": "桌面无横向溢出",
+      "pass": true,
+      "detail": "scrollWidth 1440 / clientWidth 1440",
+      "expectedError": false
+    },
+    {
+      "id": "hotspot",
+      "name": "热点编号 = 当前列表真实序号",
+      "pass": true,
+      "detail": "3 个热点，错位 0 个",
+      "expectedError": false
+    },
+    {
+      "id": "hotspot",
+      "name": "全景图按原图比例展示（不裁切）",
+      "pass": true,
+      "detail": "渲染 452×253",
+      "expectedError": false
+    },
+    {
+      "id": "exam-switch",
+      "name": "切换考试后仍是 12 个词",
+      "pass": true,
+      "detail": "拳击 · 12 / 12 WORDS",
+      "expectedError": false
+    },
+    {
+      "id": "exam-switch",
+      "name": "词卡上能看到考试标签",
+      "pass": true,
+      "detail": "12 个词显示了标签文字",
+      "expectedError": false
+    },
+    {
+      "id": "swap",
+      "name": "换词弹窗完整落在视口内",
+      "pass": true,
+      "detail": "y 368 + h 196 ≤ 900",
+      "expectedError": false
+    },
+    {
+      "id": "swap",
+      "name": "候选与当前 12 词零交集",
+      "pass": true,
+      "detail": "候选 stance/division/mouthguard；重复 0",
+      "expectedError": false
+    },
+    {
+      "id": "swap",
+      "name": "换词后仍是 12 个且无重复",
+      "pass": true,
+      "detail": "唯一 12",
+      "expectedError": false
+    },
+    {
+      "id": "swap",
+      "name": "被替换词已移出，锁定词仍在",
+      "pass": true,
+      "detail": "新词 stance；锁定 power 保留",
+      "expectedError": false
+    },
+    {
+      "id": "swap",
+      "name": "换词后锁定状态未丢",
+      "pass": true,
+      "detail": "仍为 1 个锁定",
+      "expectedError": false
+    },
+    {
+      "id": "reroll",
+      "name": "重推后锁定词仍在且无重复",
+      "pass": true,
+      "detail": "唯一 12",
+      "expectedError": false
+    },
+    {
+      "id": "all-locked",
+      "name": "锁满 12 个后重推按钮禁用",
+      "pass": true,
+      "detail": "锁 12/12 个，按钮 disabled=true",
+      "expectedError": false
+    },
+    {
+      "id": "all-locked",
+      "name": "禁用后不发无意义推荐请求",
+      "pass": true,
+      "detail": "点击前后请求数 0 → 0",
+      "expectedError": false
+    },
+    {
+      "id": "race",
+      "name": "快速切换 20 次后只显示最终场景的词",
+      "pass": true,
+      "detail": "最终 programming；越界 0",
+      "expectedError": false
+    },
+    {
+      "id": "modal-close",
+      "name": "Esc 可关闭换词弹窗",
+      "pass": true,
+      "detail": "已隐藏",
+      "expectedError": false
+    },
+    {
+      "id": "modal-close",
+      "name": "点遮罩可关闭换词弹窗",
+      "pass": true,
+      "detail": "已隐藏",
+      "expectedError": false
+    },
+    {
+      "id": "toast",
+      "name": "Toast 落在当前视口内",
+      "pass": true,
+      "detail": "底部 868 ≤ 900",
+      "expectedError": false
+    },
+    {
+      "id": "offline",
+      "name": "断线显示离线状态与演示标识",
+      "pass": true,
+      "detail": "词库没连上，当前显示的是拳击馆演示样本，不是真实推荐。 词库服务没有启动或连不上数据库。请先执行 cd server && npm start，再点「重新连接」。 重新连接",
+      "expectedError": false
+    },
+    {
+      "id": "offline",
+      "name": "断线时标题同步改成演示口径",
+      "pass": true,
+      "detail": "演示样本 · 词库未连接｜词境",
+      "expectedError": false
+    },
+    {
+      "id": "offline",
+      "name": "演示样本标识与词表一致（不串场景）",
+      "pass": true,
+      "detail": "拳击馆（演示样本） · 12 / 12 WORDS",
+      "expectedError": false
+    },
+    {
+      "id": "offline",
+      "name": "离线时换词/场景切换被禁用",
+      "pass": true,
+      "detail": "swap disabled=true scene disabled=true，考试标签 0 个（离线不展示可切换项）",
+      "expectedError": false
+    },
+    {
+      "id": "offline",
+      "name": "断线不弹「推荐成功」",
+      "pass": true,
+      "detail": "无成功提示",
+      "expectedError": false
+    },
+    {
+      "id": "offline",
+      "name": "重新连接后无需刷新即恢复真实词库",
+      "pass": true,
+      "detail": "标题「拳击 · 12 个词｜词境」，12 个词",
+      "expectedError": false
+    },
+    {
+      "id": "favicon",
+      "name": "favicon.ico 不再 404",
+      "pass": true,
+      "detail": "HTTP 200",
+      "expectedError": false
+    },
+    {
+      "id": "admin",
+      "name": "令牌输入框为密码类型",
+      "pass": true,
+      "detail": "type=password",
+      "expectedError": false
+    },
+    {
+      "id": "admin",
+      "name": "错误令牌被拒绝且不落缓存",
+      "pass": true,
+      "detail": "sessionStorage=空",
+      "expectedError": false
+    },
+    {
+      "id": "admin",
+      "name": "地址栏未暴露令牌",
+      "pass": true,
+      "detail": "URL 无令牌",
+      "expectedError": false
+    },
+    {
+      "id": "admin",
+      "name": "管理页无 [object Object]",
+      "pass": true,
+      "detail": "页面 3872 字",
+      "expectedError": false
+    },
+    {
+      "id": "admin",
+      "name": "缺口显示真实单词与原因",
+      "pass": true,
+      "detail": "12 条，例如：缺口：quadcopter —— ECDICT 原文中也未找到该拼写，未生成关联",
+      "expectedError": false
+    },
+    {
+      "id": "admin",
+      "name": "管理页桌面无横向溢出",
+      "pass": true,
+      "detail": "scrollWidth 1440 / clientWidth 1440",
+      "expectedError": false
+    },
+    {
+      "id": "admin",
+      "name": "来源表 5 列在卡片内独立滚动且不裁切页面",
+      "pass": true,
+      "detail": "卡片 581px / 表格 720px，页面 scrollWidth 1440",
+      "expectedError": false
+    },
+    {
+      "id": "admin",
+      "name": "退出后清理令牌缓存",
+      "pass": true,
+      "detail": "sessionStorage=空",
+      "expectedError": false
+    },
+    {
+      "id": "mobile-390-wordbank",
+      "name": "手机 390px 页面不横向溢出",
+      "pass": true,
+      "detail": "scrollWidth 390 / clientWidth 390",
+      "expectedError": false
+    },
+    {
+      "id": "mobile-390-wordbank",
+      "name": "手机词卡能看到具体考试标签",
+      "pass": true,
+      "detail": "12 个词显示标签",
+      "expectedError": false
+    },
+    {
+      "id": "mobile-390-wordbank",
+      "name": "换词按钮够大好点（≥36px）",
+      "pass": true,
+      "detail": "67×40",
+      "expectedError": false
+    },
+    {
+      "id": "mobile-390-swap",
+      "name": "手机换词弹窗在可视区域内",
+      "pass": true,
+      "detail": "y 321 + h 234 ≤ 844",
+      "expectedError": false
+    },
+    {
+      "id": "mobile-390-nav",
+      "name": "手机导航里有词库工作台入口",
+      "pass": true,
+      "detail": "找到入口",
+      "expectedError": false
+    },
+    {
+      "id": "mobile-390-nav",
+      "name": "底部 Tab 数量未被增加到 5 个",
+      "pass": true,
+      "detail": "匹配到的导航链接 9 个",
+      "expectedError": false
+    },
+    {
+      "id": "mobile-390-nav",
+      "name": "入口可跳到词库工作台",
+      "pass": true,
+      "detail": "/wordbank",
+      "expectedError": false
+    },
+    {
+      "id": "mobile-390-admin",
+      "name": "手机 390px 管理页不横向溢出",
+      "pass": true,
+      "detail": "scrollWidth 390 / clientWidth 390",
+      "expectedError": false
+    },
+    {
+      "id": "mobile-390-admin",
+      "name": "手机管理页无 [object Object]",
+      "pass": true,
+      "detail": "页面 3853 字",
+      "expectedError": false
+    },
+    {
+      "id": "mobile-360-wordbank",
+      "name": "手机 360px 页面不横向溢出",
+      "pass": true,
+      "detail": "scrollWidth 360 / clientWidth 360",
+      "expectedError": false
+    },
+    {
+      "id": "mobile-360-wordbank",
+      "name": "手机词卡能看到具体考试标签",
+      "pass": true,
+      "detail": "12 个词显示标签",
+      "expectedError": false
+    },
+    {
+      "id": "mobile-360-wordbank",
+      "name": "换词按钮够大好点（≥36px）",
+      "pass": true,
+      "detail": "67×40",
+      "expectedError": false
+    },
+    {
+      "id": "mobile-360-swap",
+      "name": "手机换词弹窗在可视区域内",
+      "pass": true,
+      "detail": "y 299 + h 234 ≤ 800",
+      "expectedError": false
+    },
+    {
+      "id": "mobile-360-nav",
+      "name": "手机导航里有词库工作台入口",
+      "pass": true,
+      "detail": "找到入口",
+      "expectedError": false
+    },
+    {
+      "id": "mobile-360-nav",
+      "name": "底部 Tab 数量未被增加到 5 个",
+      "pass": true,
+      "detail": "匹配到的导航链接 9 个",
+      "expectedError": false
+    },
+    {
+      "id": "mobile-360-nav",
+      "name": "入口可跳到词库工作台",
+      "pass": true,
+      "detail": "/wordbank",
+      "expectedError": false
+    },
+    {
+      "id": "mobile-360-admin",
+      "name": "手机 360px 管理页不横向溢出",
+      "pass": true,
+      "detail": "scrollWidth 360 / clientWidth 360",
+      "expectedError": false
+    },
+    {
+      "id": "mobile-360-admin",
+      "name": "手机管理页无 [object Object]",
+      "pass": true,
+      "detail": "页面 3853 字",
+      "expectedError": false
+    }
+  ],
+  "consoleErrors": [],
+  "expectedConsoleErrors": [
+    {
+      "tag": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "url": "http://localhost:3000/admin",
+      "expected": true
+    }
+  ],
+  "offlineConsoleErrors": [
+    {
+      "tag": "offline",
+      "text": "Failed to load resource: net::ERR_FAILED",
+      "url": "http://localhost:3000/wordbank",
+      "expected": false
+    },
+    {
+      "tag": "offline",
+      "text": "Failed to load resource: net::ERR_FAILED",
+      "url": "http://localhost:3000/wordbank",
+      "expected": false
+    }
+  ],
+  "pageErrors": [],
+  "networkErrors": [
+    {
+      "tag": "desktop",
+      "status": 401,
+      "url": "http://localhost:3000/api/v1/admin/overview",
+      "expected": true
+    }
+  ],
+  "note": "管理令牌未写入本文件；断线用例通过拦截 /api/v1 请求模拟，未改动后端。"
+}

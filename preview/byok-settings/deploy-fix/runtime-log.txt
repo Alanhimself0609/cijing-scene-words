@@ -1,0 +1,35 @@
+站点：https://37roubig994aje31xlu.traesite.cn
+查询时间：2026-12-24 19:00 起（--since 15m，platform 运行时日志）
+
+== 失败版本 rev1（dep_6b2cf24b5495e2bb814a8bec）==
+[FaaS System] run user command: ./run.sh
+   ▲ Next.js 15.5.31
+   - Local:        http://localhost:8000
+   - Network:      http://0.0.0.0:8000
+ ✓ Starting...
+ ⚠ Installing TypeScript as it was not found while loading "next.config.ts".
+Installing devDependencies (npm):
+- typescript@5.8.2
+npm error code ENOENT
+npm error syscall mkdir
+npm error path /opt/bytefaas/node_modules/@alloc/quick-lru
+npm error errno -2
+→ 进程退出，用户看到 function_proxy_error / function_process_exited
+
+== 修复版本 rev2（dep_6b2cfb06748f5f303bc136c4）==
+[FaaS System] starting user function at port 8000
+[FaaS System] run user command: ./run.sh
+   ▲ Next.js 15.5.31
+   - Local:        http://localhost:8000
+   - Network:      http://0.0.0.0:8000
+ ✓ Starting...
+ ✓ Ready in 472ms
+（无 “Installing TypeScript” 行，运行时不再下载/安装 TypeScript）
+
+== 真实登录态浏览器实测（Chromium，复用已登录会话）==
+/          → 200，TTFB 164ms，H1 你最近在干什么？
+/settings  → 200，TTFB 398ms，H1 个人设置
+/settings/ai → 200，TTFB 242ms，H1 AI 接口设置
+/wordbank  → 200，TTFB 148ms，H1 词库未连接 · 当前是演示样本（后端未部署，属预期）
+四页均无 function_proxy_error / function_process_exited，无登录墙，无横向溢出。
+截图：live-home.jpg / live-settings.jpg / live-settings-ai.jpg / live-wordbank.jpg（同目录）

@@ -1,0 +1,352 @@
+{
+  "tag": "before",
+  "base": "http://localhost:3101",
+  "at": "2026-12-23T17:10:57.707Z",
+  "pass": 0,
+  "fail": 8,
+  "results": [
+    {
+      "id": "bug01-hide-answer",
+      "name": "Bug01 听音寻找全程不泄露答案 + 退出恢复",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "steps": [
+        {
+          "label": "答题期间页面正文不含任何目标单词",
+          "ok": false,
+          "extra": "ring,guard,jab,dodge,hook,counter,canvas,corner,stance,round,wrap,strike"
+        },
+        {
+          "label": "答题期间页面正文不含中文释义",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "底部 12 词索引已隐藏",
+          "ok": false,
+          "extra": "count=1"
+        },
+        {
+          "label": "底部改为不泄题的占位说明",
+          "ok": false,
+          "extra": "count=0"
+        },
+        {
+          "label": "aria-label / alt / title 不含答案",
+          "ok": false,
+          "extra": "BUTTON:播放发音 wrap ;; BUTTON:ring：拳击台；围绳围出的那块方形场地 ;; BUTTON:guard：防守；抱拳护住脸的那道架 ;; BUTTON:counter：反击；躲开或挡开之后立刻回的一拳 ;; BUTTON:canvas：拳台帆布；铺在台面上的那层布"
+        },
+        {
+          "label": "9 个热点 + 3 张特写都用中性无障碍描述",
+          "ok": false,
+          "extra": "count=3"
+        }
+      ],
+      "status": "FAIL",
+      "problems": [
+        "答题期间页面正文不含任何目标单词 :: ring,guard,jab,dodge,hook,counter,canvas,corner,stance,round,wrap,strike",
+        "底部 12 词索引已隐藏 :: count=1",
+        "底部改为不泄题的占位说明 :: count=0",
+        "aria-label / alt / title 不含答案 :: BUTTON:播放发音 wrap ;; BUTTON:ring：拳击台；围绳围出的那块方形场地 ;; BUTTON:guard：防守；抱拳护住脸的那道架 ;; BUTTON:counter：反击；躲开或挡开之后立刻回的一拳 ;; BUTTON:canvas：拳台帆布；铺在台面上的那层布",
+        "9 个热点 + 3 张特写都用中性无障碍描述 :: count=3",
+        "异常中断: locator.boundingBox: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('button[aria-label=\"听音寻找：点这个位置判断\"]').first()\n"
+      ],
+      "errors": []
+    },
+    {
+      "id": "bug02-double-click",
+      "name": "Bug02 双击/连点/交替点击/最后一题只结算一次",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "steps": [
+        {
+          "label": "双击正确答案只前进 1 题",
+          "ok": false,
+          "extra": "0 -> 2"
+        },
+        {
+          "label": "双击正确答案只 +1 分",
+          "ok": false,
+          "extra": "0 -> 2"
+        },
+        {
+          "label": "双击没有产生错词记录",
+          "ok": true,
+          "extra": ""
+        }
+      ],
+      "status": "FAIL",
+      "problems": [
+        "双击正确答案只前进 1 题 :: 0 -> 2",
+        "双击正确答案只 +1 分 :: 0 -> 2",
+        "异常中断: locator.evaluate: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('button[aria-label=\"听音寻找：点这个位置判断\"]').nth(5)\n"
+      ],
+      "errors": []
+    },
+    {
+      "id": "bug02-touch",
+      "name": "Bug02 手机连续触摸只结算一次",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "steps": [],
+      "status": "FAIL",
+      "problems": [
+        "异常中断: locator.boundingBox: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('button[aria-label=\"听音寻找：点这个位置判断\"]').nth(5)\n"
+      ],
+      "errors": []
+    },
+    {
+      "id": "bug03-sentence",
+      "name": "Bug03 造句即时落盘：切词/返回/刷新/清空/失败提示",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "steps": [
+        {
+          "label": "输入后立刻切下一个词再返回，内容仍在",
+          "ok": false,
+          "extra": ""
+        },
+        {
+          "label": "localStorage 里 stance 已是最新句子",
+          "ok": false,
+          "extra": "{}"
+        },
+        {
+          "label": "输入后 100ms 返回场景 内容保留",
+          "ok": false,
+          "extra": "实际=\"\""
+        },
+        {
+          "label": "输入后 300ms 刷新 内容保留",
+          "ok": false,
+          "extra": "实际=\"\""
+        },
+        {
+          "label": "输入后 700ms 刷新 内容保留",
+          "ok": true,
+          "extra": "实际=\"Back to the corner.\""
+        },
+        {
+          "label": "stance 没有被 round 的句子覆盖",
+          "ok": false,
+          "extra": "undefined"
+        },
+        {
+          "label": "round 保存了自己的句子",
+          "ok": false,
+          "extra": "undefined"
+        },
+        {
+          "label": "切回 stance 显示自己的句子",
+          "ok": false,
+          "extra": ""
+        },
+        {
+          "label": "主动清空后刷新仍为空",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "清空也真的写进了本机",
+          "ok": false,
+          "extra": ""
+        },
+        {
+          "label": "旧造句记录兼容保留",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "键入内容正确显示",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "label": "键入内容已落盘",
+          "ok": false,
+          "extra": "I need to wrap my hands."
+        },
+        {
+          "label": "写失败时显示保存失败",
+          "ok": false,
+          "extra": ""
+        },
+        {
+          "label": "写失败时绝不显示已保存",
+          "ok": true,
+          "extra": ""
+        }
+      ],
+      "status": "FAIL",
+      "problems": [
+        "输入后立刻切下一个词再返回，内容仍在",
+        "localStorage 里 stance 已是最新句子 :: {}",
+        "输入后 100ms 返回场景 内容保留 :: 实际=\"\"",
+        "输入后 300ms 刷新 内容保留 :: 实际=\"\"",
+        "stance 没有被 round 的句子覆盖 :: undefined",
+        "round 保存了自己的句子 :: undefined",
+        "切回 stance 显示自己的句子",
+        "清空也真的写进了本机",
+        "键入内容已落盘 :: I need to wrap my hands.",
+        "写失败时显示保存失败"
+      ],
+      "errors": []
+    },
+    {
+      "id": "viewport-375",
+      "name": "视口 375×812 听音寻找无泄题",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "steps": [
+        {
+          "label": "答题页正文无单词",
+          "ok": false,
+          "extra": ""
+        },
+        {
+          "label": "底部索引收起",
+          "ok": false,
+          "extra": ""
+        },
+        {
+          "label": "没有横向溢出",
+          "ok": true,
+          "extra": "overflow=0px"
+        },
+        {
+          "label": "滚到底部也没有答案",
+          "ok": false,
+          "extra": ""
+        }
+      ],
+      "status": "FAIL",
+      "problems": [
+        "答题页正文无单词",
+        "底部索引收起",
+        "滚到底部也没有答案"
+      ],
+      "errors": []
+    },
+    {
+      "id": "viewport-390",
+      "name": "视口 390×844 听音寻找无泄题",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "steps": [
+        {
+          "label": "答题页正文无单词",
+          "ok": false,
+          "extra": ""
+        },
+        {
+          "label": "底部索引收起",
+          "ok": false,
+          "extra": ""
+        },
+        {
+          "label": "没有横向溢出",
+          "ok": true,
+          "extra": "overflow=0px"
+        },
+        {
+          "label": "滚到底部也没有答案",
+          "ok": false,
+          "extra": ""
+        }
+      ],
+      "status": "FAIL",
+      "problems": [
+        "答题页正文无单词",
+        "底部索引收起",
+        "滚到底部也没有答案"
+      ],
+      "errors": []
+    },
+    {
+      "id": "viewport-768",
+      "name": "视口 768×1024 听音寻找无泄题",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "steps": [
+        {
+          "label": "答题页正文无单词",
+          "ok": false,
+          "extra": ""
+        },
+        {
+          "label": "底部索引收起",
+          "ok": false,
+          "extra": ""
+        },
+        {
+          "label": "没有横向溢出",
+          "ok": true,
+          "extra": "overflow=0px"
+        },
+        {
+          "label": "滚到底部也没有答案",
+          "ok": false,
+          "extra": ""
+        }
+      ],
+      "status": "FAIL",
+      "problems": [
+        "答题页正文无单词",
+        "底部索引收起",
+        "滚到底部也没有答案"
+      ],
+      "errors": []
+    },
+    {
+      "id": "viewport-1440",
+      "name": "视口 1440×900 听音寻找无泄题",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "steps": [
+        {
+          "label": "答题页正文无单词",
+          "ok": false,
+          "extra": ""
+        },
+        {
+          "label": "底部索引收起",
+          "ok": false,
+          "extra": ""
+        },
+        {
+          "label": "没有横向溢出",
+          "ok": true,
+          "extra": "overflow=0px"
+        },
+        {
+          "label": "滚到底部也没有答案",
+          "ok": false,
+          "extra": ""
+        }
+      ],
+      "status": "FAIL",
+      "problems": [
+        "答题页正文无单词",
+        "底部索引收起",
+        "滚到底部也没有答案"
+      ],
+      "errors": []
+    }
+  ]
+}

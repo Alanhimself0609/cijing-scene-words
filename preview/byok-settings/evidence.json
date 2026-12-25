@@ -1,0 +1,507 @@
+{
+  "generatedAt": "2026-12-24T09:48:01.431Z",
+  "web": "http://localhost:3000",
+  "summary": {
+    "total": 82,
+    "pass": 82,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "id": "entry",
+      "name": "个人设置首屏有 01 AI 接口入口",
+      "pass": true,
+      "detail": "未配置 · 只用演示样本"
+    },
+    {
+      "id": "entry",
+      "name": "06 账号与付费已移除，编号连续",
+      "pass": true,
+      "detail": "AI 接口 / 学习目标 / 发音偏好 / 每日复习 / 新场景默认画风 / 演示模式与隐私"
+    },
+    {
+      "id": "entry",
+      "name": "演示模式说明已改口径",
+      "pass": true,
+      "detail": "文案命中"
+    },
+    {
+      "id": "entry",
+      "name": "入口跳到 /settings/ai",
+      "pass": true,
+      "detail": "http://localhost:3000/settings/ai"
+    },
+    {
+      "id": "layout",
+      "name": "桌面无横向溢出",
+      "pass": true,
+      "detail": "scrollWidth 1440/1440"
+    },
+    {
+      "id": "layout",
+      "name": "右栏宽 300px",
+      "pass": true,
+      "detail": "300px"
+    },
+    {
+      "id": "layout",
+      "name": "能力索引三行",
+      "pass": true,
+      "detail": "3 行"
+    },
+    {
+      "id": "layout",
+      "name": "三行都是未配置",
+      "pass": true,
+      "detail": "01|文本理解|释义和例句|未配置 · 02|图片生成|绘制场景|未配置 · 03|图片识别|定位单词热点|未配置"
+    },
+    {
+      "id": "key-help",
+      "name": "「如何获取密钥」指向服务商官方入口",
+      "pass": true,
+      "detail": "https://help.aliyun.com/zh/model-studio/get-api-key"
+    },
+    {
+      "id": "mask-toggle",
+      "name": "密钥默认遮挡",
+      "pass": true,
+      "detail": "type=password"
+    },
+    {
+      "id": "mask-toggle",
+      "name": "可切换显示",
+      "pass": true,
+      "detail": "type=text"
+    },
+    {
+      "id": "mask-toggle",
+      "name": "可切回遮挡",
+      "pass": true,
+      "detail": "type=password"
+    },
+    {
+      "id": "mask-toggle",
+      "name": "未应用修改提示出现",
+      "pass": true,
+      "detail": "已显示"
+    },
+    {
+      "id": "test-success",
+      "name": "测试中按钮禁用（禁止重复点击）",
+      "pass": true,
+      "detail": "disabled=true"
+    },
+    {
+      "id": "test-success",
+      "name": "三能力全部已验证（模拟）",
+      "pass": true,
+      "detail": "verified/verified/verified"
+    },
+    {
+      "id": "test-success",
+      "name": "结果标注模拟数据",
+      "pass": true,
+      "detail": "feedback 命中"
+    },
+    {
+      "id": "partial",
+      "name": "部分可用：文本通过、两项视觉失败",
+      "pass": true,
+      "detail": "verified/failed/failed"
+    },
+    {
+      "id": "partial",
+      "name": "失败给出可执行提示",
+      "pass": true,
+      "detail": "验证失败 图片生成 这个密钥没有开通图片生成权限，可先只配置文本。 模拟数据"
+    },
+    {
+      "id": "invalid",
+      "name": "无效密钥全部失败",
+      "pass": true,
+      "detail": "failed"
+    },
+    {
+      "id": "invalid",
+      "name": "失败保留输入并给建议",
+      "pass": true,
+      "detail": "验证失败 文本理解 密钥无效：请检查是否复制完整，或去服务商后台重新生成。 模拟数据"
+    },
+    {
+      "id": "timeout-limit",
+      "name": "超时夹具命中",
+      "pass": true,
+      "detail": "验证失败 文本理解 连接超时：检查网络后重试，或换一个网络环境。 模拟数据"
+    },
+    {
+      "id": "timeout-limit",
+      "name": "限流夹具命中",
+      "pass": true,
+      "detail": "验证失败 文本理解 请求太频繁被限流：等 1 分钟再试。 模拟数据"
+    },
+    {
+      "id": "apply",
+      "name": "应用后展示脱敏摘要",
+      "pass": true,
+      "detail": "已应用 sk-d••••l-ok 阿里云百炼 · OpenAI 兼容 编辑 清除凭据 文本理解 已验证 图片生成 已验证 图片识别 已验证  只在本次运行内存里生效，页面刷新即失效"
+    },
+    {
+      "id": "apply",
+      "name": "应用后三能力状态可见",
+      "pass": true,
+      "detail": "三行都在"
+    },
+    {
+      "id": "edit-dirty",
+      "name": "修改后旧结果立即失效并提示未应用",
+      "pass": true,
+      "detail": "配置已修改，尚未重新应用。"
+    },
+    {
+      "id": "edit-dirty",
+      "name": "修改后能力状态回到未验证",
+      "pass": true,
+      "detail": "unverified"
+    },
+    {
+      "id": "clear-confirm",
+      "name": "清除凭据需二次确认并说明影响",
+      "pass": true,
+      "detail": "清除凭据？  清除后需要重新填写 API Key；已保存的学习场景、单词和复习记录都不受影响。  取消 清除  按 Esc 也可以取消。"
+    },
+    {
+      "id": "clear-confirm",
+      "name": "Esc 可取消清除",
+      "pass": true,
+      "detail": "输入保留"
+    },
+    {
+      "id": "clear-confirm",
+      "name": "确认后凭据清除、摘要消失",
+      "pass": true,
+      "detail": "已清空"
+    },
+    {
+      "id": "clear-confirm",
+      "name": "清除后能力回到未配置",
+      "pass": true,
+      "detail": "unconfigured"
+    },
+    {
+      "id": "provider-switch",
+      "name": "未接入服务商明确标注暂未接入",
+      "pass": true,
+      "detail": "智谱 AI 本阶段「暂未接入」：不能在这里测试或应用，这一个入口只作计划展示。"
+    },
+    {
+      "id": "provider-switch",
+      "name": "未接入时测试按钮禁用",
+      "pass": true,
+      "detail": "disabled"
+    },
+    {
+      "id": "provider-switch",
+      "name": "未接入时应用按钮禁用",
+      "pass": true,
+      "detail": "disabled"
+    },
+    {
+      "id": "provider-switch",
+      "name": "切回已适配服务商后原 Key 被清空",
+      "pass": true,
+      "detail": "输入为空"
+    },
+    {
+      "id": "provider-switch",
+      "name": "切换服务商有明确说明",
+      "pass": true,
+      "detail": "已切换服务商：原 Key 已清空，刷新后也不会保留；新地址不会收到旧 Key。"
+    },
+    {
+      "id": "custom",
+      "name": "自定义默认全部收起",
+      "pass": true,
+      "detail": "3 组收起"
+    },
+    {
+      "id": "custom",
+      "name": "只展开当前编辑项",
+      "pass": true,
+      "detail": "文本展开"
+    },
+    {
+      "id": "custom",
+      "name": "文本单独测试可验证（模拟）",
+      "pass": true,
+      "detail": "verified"
+    },
+    {
+      "id": "custom",
+      "name": "同服务商同地址时可沿用主 Key",
+      "pass": true,
+      "detail": "reuse checkbox 1"
+    },
+    {
+      "id": "custom",
+      "name": "改域名后解除凭据沿用",
+      "pass": true,
+      "detail": "授权地址或协议变了，已解除凭据沿用并清空 Key，请重新确认后再填写。"
+    },
+    {
+      "id": "configs",
+      "name": "可新增一组本次会话配置",
+      "pass": true,
+      "detail": "2 组"
+    },
+    {
+      "id": "configs",
+      "name": "配置可命名",
+      "pass": true,
+      "detail": "已命名"
+    },
+    {
+      "id": "configs",
+      "name": "可切换回原配置",
+      "pass": true,
+      "detail": "切换成功"
+    },
+    {
+      "id": "configs",
+      "name": "切换配置后密钥重新遮挡",
+      "pass": true,
+      "detail": "password/隐藏"
+    },
+    {
+      "id": "configs",
+      "name": "删除确认说明不影响学习场景",
+      "pass": true,
+      "detail": "删除这组配置？  只会移除本次会话里的这组填写内容，不会删除已保存的学习场景、单词和复习记录。配置本就不保存在浏览器里，"
+    },
+    {
+      "id": "configs",
+      "name": "删除后只剩一组",
+      "pass": true,
+      "detail": "1 组"
+    },
+    {
+      "id": "persist-nav",
+      "name": "入口状态同步为已应用",
+      "pass": true,
+      "detail": "已应用 · 已验证 3/3"
+    },
+    {
+      "id": "persist-nav",
+      "name": "入口按钮改为管理接口",
+      "pass": true,
+      "detail": "管理接口"
+    },
+    {
+      "id": "persist-nav",
+      "name": "内部导航往返保留配置状态",
+      "pass": true,
+      "detail": "摘要仍在"
+    },
+    {
+      "id": "persist-nav",
+      "name": "返回后密钥默认重新遮挡",
+      "pass": true,
+      "detail": "password"
+    },
+    {
+      "id": "persist-nav",
+      "name": "子页可返回个人设置",
+      "pass": true,
+      "detail": "http://localhost:3000/settings"
+    },
+    {
+      "id": "refresh",
+      "name": "刷新后密钥失效（不持久化）",
+      "pass": true,
+      "detail": "输入为空"
+    },
+    {
+      "id": "refresh",
+      "name": "刷新后状态回到未配置",
+      "pass": true,
+      "detail": "unconfigured"
+    },
+    {
+      "id": "refresh",
+      "name": "浏览器存储里没有密钥",
+      "pass": true,
+      "detail": "2 字节，无密钥字样"
+    },
+    {
+      "id": "no-key",
+      "name": "无密钥可体验预设场景",
+      "pass": true,
+      "detail": "/library"
+    },
+    {
+      "id": "console",
+      "name": "Console 无异常",
+      "pass": true,
+      "detail": "0 条"
+    },
+    {
+      "id": "console",
+      "name": "无页面异常",
+      "pass": true,
+      "detail": "0 条"
+    },
+    {
+      "id": "console",
+      "name": "没有任何外部模型请求",
+      "pass": true,
+      "detail": "全部为本地请求"
+    },
+    {
+      "id": "mobile-390-entry",
+      "name": "手机 390px 无横向溢出",
+      "pass": true,
+      "detail": "390/390"
+    },
+    {
+      "id": "mobile-390-entry",
+      "name": "手机上「我的」入口可用",
+      "pass": true,
+      "detail": "/settings/ai"
+    },
+    {
+      "id": "mobile-390-entry",
+      "name": "子页没有底部第五个 Tab",
+      "pass": true,
+      "detail": "子页不显示 Tab 栏"
+    },
+    {
+      "id": "mobile-390-form",
+      "name": "输入字号 ≥ 16px",
+      "pass": true,
+      "detail": "16px"
+    },
+    {
+      "id": "mobile-390-form",
+      "name": "触控区 ≥ 44px",
+      "pass": true,
+      "detail": "44px / 44px"
+    },
+    {
+      "id": "mobile-390-form",
+      "name": "两个按钮同排",
+      "pass": true,
+      "detail": "y 857 vs 857"
+    },
+    {
+      "id": "mobile-390-form",
+      "name": "能力索引手机端折叠显示",
+      "pass": true,
+      "detail": "模型能力 · 已验证 0/3"
+    },
+    {
+      "id": "mobile-390-form",
+      "name": "折叠可展开三行",
+      "pass": true,
+      "detail": "3 行"
+    },
+    {
+      "id": "mobile-390-interact",
+      "name": "应用摘要完整落在屏宽内",
+      "pass": true,
+      "detail": "33+324 ≤ 390"
+    },
+    {
+      "id": "mobile-390-interact",
+      "name": "确认弹窗不超出视口",
+      "pass": true,
+      "detail": "0+844 ≤ 844"
+    },
+    {
+      "id": "mobile-390-longurl",
+      "name": "超长 Base URL 不撑破页面",
+      "pass": true,
+      "detail": "390/390"
+    },
+    {
+      "id": "mobile-390-longurl",
+      "name": "长 URL 输入框不超出屏幕",
+      "pass": true,
+      "detail": "328px"
+    },
+    {
+      "id": "mobile-360-entry",
+      "name": "手机 360px 无横向溢出",
+      "pass": true,
+      "detail": "360/360"
+    },
+    {
+      "id": "mobile-360-entry",
+      "name": "手机上「我的」入口可用",
+      "pass": true,
+      "detail": "/settings/ai"
+    },
+    {
+      "id": "mobile-360-entry",
+      "name": "子页没有底部第五个 Tab",
+      "pass": true,
+      "detail": "子页不显示 Tab 栏"
+    },
+    {
+      "id": "mobile-360-form",
+      "name": "输入字号 ≥ 16px",
+      "pass": true,
+      "detail": "16px"
+    },
+    {
+      "id": "mobile-360-form",
+      "name": "触控区 ≥ 44px",
+      "pass": true,
+      "detail": "44px / 44px"
+    },
+    {
+      "id": "mobile-360-form",
+      "name": "两个按钮同排",
+      "pass": true,
+      "detail": "y 900 vs 900"
+    },
+    {
+      "id": "mobile-360-form",
+      "name": "能力索引手机端折叠显示",
+      "pass": true,
+      "detail": "模型能力 · 已验证 0/3"
+    },
+    {
+      "id": "mobile-360-form",
+      "name": "折叠可展开三行",
+      "pass": true,
+      "detail": "3 行"
+    },
+    {
+      "id": "mobile-360-interact",
+      "name": "应用摘要完整落在屏宽内",
+      "pass": true,
+      "detail": "33+294 ≤ 360"
+    },
+    {
+      "id": "mobile-360-interact",
+      "name": "确认弹窗不超出视口",
+      "pass": true,
+      "detail": "0+800 ≤ 800"
+    },
+    {
+      "id": "mobile-360-longurl",
+      "name": "超长 Base URL 不撑破页面",
+      "pass": true,
+      "detail": "360/360"
+    },
+    {
+      "id": "mobile-360-longurl",
+      "name": "长 URL 输入框不超出屏幕",
+      "pass": true,
+      "detail": "298px"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "externalRequests": [],
+  "note": "全部使用虚拟密钥，测试连接为本地模拟；未调用任何真实模型，未产生费用。"
+}

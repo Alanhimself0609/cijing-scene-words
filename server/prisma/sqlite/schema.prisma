@@ -1,0 +1,258 @@
+// 词境词库 · SQLite 部署用镜像 Schema
+// 仅用于线上单进程部署（PostgreSQL 不可用时）：模型名、字段名、@map 与主 schema 完全一致。
+// 差异只有三处（都是 SQLite 不支持的类型，值仍是同样的字符串/JSON 文本）：
+//   1) enum  → String
+//   2) String[] → String（存 JSON 数组文本，运行时由 src/db-compat.ts 还原成数组）
+//   3) Json   → String（存 JSON 文本，运行时同样还原）
+// 读写的编码/解码集中在 src/db-compat.ts，业务代码字段名与语义不变。
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../.deploy/sqlite-client"
+  // 线上 Node.js 20 运行环境是 openssl 1.1 的 Debian 系（实测需要 debian-openssl-1.1.x），
+  // native 供本机导出/验证使用；两个引擎都随产物携带，运行时按环境自动挑。
+  binaryTargets = ["native", "debian-openssl-1.1.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// 商业授权状态：approved / pending / restricted
+model DataSource {
+  id               String   @id
+  name             String   @map("name")
+  repoUrl          String   @map("repo_url")
+  version          String
+  license          String
+  licenseUrl       String?  @map("license_url")
+  originalAuthor   String   @map("original_author")
+  dataOrigin       String   @map("data_origin")
+  commercialStatus String   @map("commercial_status")
+  attribution      String
+  fieldsUsed       String   @map("fields_used")
+  importedAt       DateTime @default(now()) @map("imported_at")
+  notes            String?
+
+  words      Word[]
+  senses     WordSense[]
+  forms      WordForm[]
+  examTags   WordExamTag[]
+  sceneNotes SceneCategory[]
+
+  @@map("data_sources")
+}
+
+/// 单词主表
+model Word {
+  id              String   @id @default(cuid())
+  word            String
+  lemma           String   @unique
+  phoneticUk      String?  @map("phonetic_uk")
+  phoneticUs      String?  @map("phonetic_us")
+  frequency       Int?
+  frequencySource String?  @map("frequency_source")
+  difficulty      Int?
+  posList         String   @map("pos_list")
+  transRaw        String?  @map("trans_raw")
+  defRaw          String?  @map("def_raw")
+  sourceId        String   @map("source_id")
+  reviewStatus    String   @default("pending") @map("review_status")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  source     DataSource           @relation(fields: [sourceId], references: [id])
+  senses     WordSense[]
+  form       WordForm?
+  examTags   WordExamTag[]
+  sceneLinks WordSceneRelation[]
+  records    LearningRecord[]
+
+  @@index([frequency])
+  @@index([reviewStatus])
+  @@map("words")
+}
+
+/// 义项
+model WordSense {
+  id           String   @id @default(cuid())
+  wordId       String   @map("word_id")
+  pos          String
+  definitionEn String?  @map("definition_en")
+  glossZh      String?  @map("gloss_zh")
+  senseType    String   @default("literal") @map("sense_type")
+  senseRank    Int      @map("sense_rank")
+  relations    String?
+  synsetId     String?  @map("synset_id")
+  lexFile      String?  @map("lex_file")
+  examples     String?
+  sourceId     String   @map("source_id")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  word       Word               @relation(fields: [wordId], references: [id], onDelete: Cascade)
+  source     DataSource         @relation(fields: [sourceId], references: [id])
+  sceneLinks WordSceneRelation[]
+  records    LearningRecord[]
+
+  @@unique([wordId, synsetId])
+  @@index([wordId, senseRank])
+  @@map("word_senses")
+}
+
+/// 词形变化
+model WordForm {
+  id                String   @id @default(cuid())
+  wordId            String   @unique @map("word_id")
+  past              String?
+  pastParticiple    String?  @map("past_participle")
+  presentParticiple String?  @map("present_participle")
+  thirdPerson       String?  @map("third_person")
+  plural            String?
+  comparative       String?
+  superlative       String?
+  other             String?
+  sourceId          String   @map("source_id")
+  createdAt         DateTime @default(now()) @map("created_at")
+
+  word   Word       @relation(fields: [wordId], references: [id], onDelete: Cascade)
+  source DataSource @relation(fields: [sourceId], references: [id])
+
+  @@map("word_forms")
+}
+
+/// 考试类别
+model ExamCategory {
+  id               String  @id
+  slug             String  @unique
+  nameZh           String  @map("name_zh")
+  nameEn           String  @map("name_en")
+  level            Int
+  hasVerifiedList  Boolean @default(false) @map("has_verified_list")
+  hasRealFrequency Boolean @default(false) @map("has_real_frequency")
+  note             String?
+
+  tags WordExamTag[]
+
+  @@map("exam_categories")
+}
+
+/// 单词 × 考试标签
+model WordExamTag {
+  id             String   @id @default(cuid())
+  wordId         String   @map("word_id")
+  examId         String   @map("exam_id")
+  tagSource      String   @map("tag_source")
+  verified       Boolean  @default(false)
+  examFrequency  Int?     @map("exam_frequency")
+  frequencyScope String?  @map("frequency_scope")
+  sourceId       String   @map("source_id")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  word   Word         @relation(fields: [wordId], references: [id], onDelete: Cascade)
+  exam   ExamCategory @relation(fields: [examId], references: [id], onDelete: Cascade)
+  source DataSource   @relation(fields: [sourceId], references: [id])
+
+  @@unique([wordId, examId, tagSource])
+  @@index([examId, verified])
+  @@map("word_exam_tags")
+}
+
+/// 场景分类
+model SceneCategory {
+  id          String   @id
+  slug        String   @unique
+  nameZh      String   @map("name_zh")
+  nameEn      String   @map("name_en")
+  groupSlug   String   @map("group_slug")
+  groupNameZh String   @map("group_name_zh")
+  keywords    String
+  description String
+  sortOrder   Int      @default(0) @map("sort_order")
+  sourceId    String?  @map("source_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  source DataSource?           @relation(fields: [sourceId], references: [id])
+  words  WordSceneRelation[]
+  logs   RecommendationLog[]
+
+  @@map("scene_categories")
+}
+
+/// 单词 × 场景关联
+model WordSceneRelation {
+  id                String   @id @default(cuid())
+  wordId            String   @map("word_id")
+  senseId           String?  @map("sense_id")
+  sceneId           String   @map("scene_id")
+  relevance         Int
+  visualScore       Int      @map("visual_score")
+  drawable          String?
+  weight            Float    @default(1)
+  curatedNote       String?  @map("curated_note")
+  curatedGlossZh    String?  @map("curated_gloss_zh")
+  glossSource       String?  @map("gloss_source")
+  glossReviewStatus String   @default("unreviewed") @map("gloss_review_status")
+  createdAt         DateTime @default(now()) @map("created_at")
+
+  word  Word          @relation(fields: [wordId], references: [id], onDelete: Cascade)
+  sense WordSense?    @relation(fields: [senseId], references: [id], onDelete: SetNull)
+  scene SceneCategory @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+
+  @@unique([wordId, sceneId])
+  @@index([sceneId, relevance])
+  @@map("word_scene_relations")
+}
+
+/// 学习记录
+model LearningRecord {
+  id          String    @id @default(cuid())
+  userKey     String    @map("user_key")
+  wordId      String    @map("word_id")
+  senseKey    String    @default("") @map("sense_key")
+  senseId     String?   @map("sense_id")
+  stage       Int       @default(0)
+  status      String    @default("learning")
+  reviews     Int       @default(0)
+  lastRatedAt DateTime? @map("last_rated_at")
+  dueAt       DateTime? @map("due_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  word  Word       @relation(fields: [wordId], references: [id], onDelete: Cascade)
+  sense WordSense? @relation(fields: [senseId], references: [id], onDelete: SetNull)
+
+  @@unique([userKey, wordId, senseKey])
+  @@index([userKey, stage])
+  @@map("learning_records")
+}
+
+/// 推荐审计
+model RecommendationLog {
+  id        String   @id @default(cuid())
+  userKey   String   @map("user_key")
+  sceneId   String   @map("scene_id")
+  examSlugs String   @map("exam_slugs")
+  wordIds   String   @map("word_ids")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  scene SceneCategory @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+
+  @@index([userKey, sceneId, createdAt])
+  @@map("recommendation_logs")
+}
+
+/// 场景导入缺口快照
+model SceneImportReport {
+  id            String   @id @default(cuid())
+  sceneSlug     String   @map("scene_slug")
+  curatedCount  Int      @map("curated_count")
+  insertedCount Int      @map("inserted_count")
+  missingCount  Int      @map("missing_count")
+  coverage      String
+  gaps          String
+  importedAt    DateTime @default(now()) @map("imported_at")
+
+  @@index([sceneSlug, importedAt])
+  @@map("scene_import_reports")
+}

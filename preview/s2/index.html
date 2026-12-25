@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>拳击馆场景 · 预览图册</title>
+    <style>
+      :root {
+        --paper: #f7f4ee;
+        --card: #fffefb;
+        --ink: #1f1d1a;
+        --ink2: #6b655d;
+        --ink3: #776f63;
+        --line: #e6e0d6;
+        --accent: #9e4c28;
+        --forest: #3e5c48;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 44px 26px 90px; }
+      header { border-bottom: 1px solid var(--line); padding-bottom: 22px; }
+      .eyebrow {
+        font-family: "SF Mono", ui-monospace, Menlo, monospace;
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink3);
+      }
+      h1 {
+        margin: 10px 0 6px;
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      header p { margin: 0; font-size: 13.5px; color: var(--ink2); line-height: 1.7; }
+      section { margin-top: 44px; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+      .sec-head h2 { margin: 0; font-size: 18px; font-weight: 600; }
+      .sec-head span {
+        font-family: "SF Mono", ui-monospace, Menlo, monospace;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink3);
+      }
+      .grid { display: grid; gap: 18px; margin-top: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid.one { grid-template-columns: 1fr; }
+      .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+      figure img { display: block; width: 100%; height: auto; background: #efe9dd; }
+      figcaption { padding: 10px 12px; font-size: 12.5px; color: var(--ink2); border-top: 1px solid var(--line); }
+      figcaption b { color: var(--ink); font-weight: 600; }
+      .note { margin-top: 14px; font-size: 12.5px; color: var(--ink3); line-height: 1.8; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+      .chip {
+        border: 1px solid var(--line);
+        background: var(--card);
+        border-radius: 2px;
+        padding: 5px 9px;
+        font-family: "SF Mono", ui-monospace, Menlo, monospace;
+        font-size: 11px;
+        color: var(--ink2);
+      }
+      .chip.ok { border-color: rgba(62, 92, 72, 0.45); color: var(--forest); }
+      @media (max-width: 900px) {
+        .grid, .grid.three { grid-template-columns: 1fr; }
+        h1 { font-size: 24px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="eyebrow">Preview · Boxing Gym</div>
+        <h1>周三晚的拳击馆 · 预览图册</h1>
+        <p>通用场景播放器 + 12 词插画墙 + 单词教学卡。下面每张图都是本地真实运行截图，不是设计稿。</p>
+        <div class="chips">
+          <span class="chip ok">build 零报错 · 12 路由</span>
+          <span class="chip ok">三页 200</span>
+          <span class="chip ok">热点缩放误差 ≤ 1.9px</span>
+          <span class="chip ok">发音单通道 不叠加</span>
+          <span class="chip ok">返回保留位置 760→760</span>
+          <span class="chip ok">导出 1200×1600 / 2562×2672</span>
+        </div>
+      </header>
+
+      <section>
+        <div class="sec-head"><h2>1 · 场景页（电脑 1440）</h2><span>Scene Player</span></div>
+        <div class="grid">
+          <figure>
+            <img src="states/scene-1440.png" alt="场景页整体" />
+            <figcaption><b>整页</b>：顶部双义开关、全景、三张动作特写、12 词入口</figcaption>
+          </figure>
+          <figure>
+            <img src="states/scene-hover.png" alt="悬停高亮" />
+            <figcaption><b>悬停</b>：高亮区域 + 英文/当前含义 + 自动发音 + 点击进详情</figcaption>
+          </figure>
+          <figure>
+            <img src="states/scene-zoom.png" alt="放大到 200%" />
+            <figcaption><b>放大 200%</b>：热点随图缩放，位置仍对齐物体</figcaption>
+          </figure>
+          <figure>
+            <img src="states/scene-pan.png" alt="拖动后" />
+            <figcaption><b>放大后拖动</b>：拖动不改热点相对位置</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><h2>2 · 双义 / 听音寻找 / 动作链</h2><span>Modes</span></div>
+        <div class="grid three">
+          <figure>
+            <img src="states/scene-exam-sense.png" alt="切换到考试延伸义" />
+            <figcaption><b>双义切换</b>：切到“考试延伸义”，热点文字跟着换，画风不变</figcaption>
+          </figure>
+          <figure>
+            <img src="states/scene-find.png" alt="听音寻找" />
+            <figcaption><b>听音寻找</b>：藏起答案，只听发音点位置</figcaption>
+          </figure>
+          <figure>
+            <img src="states/find-result.png" alt="听音寻找结算" />
+            <figcaption><b>结算</b>：正确率 + 一次答对 + 11 个错词清单 + 再来一轮</figcaption>
+          </figure>
+          <figure>
+            <img src="states/scene-chain.png" alt="动作连贯第 1 步" />
+            <figcaption><b>动作链第 1 步</b>：wrap / corner，插画 + 英文句 + 中文 + 目标词高亮</figcaption>
+          </figure>
+          <figure>
+            <img src="states/scene-chain-2.png" alt="动作连贯第 2 步" />
+            <figcaption><b>第 2 步</b>：ring / canvas / stance，可连续播放、暂停、重听</figcaption>
+          </figure>
+          <figure>
+            <img src="states/scene-390.png" alt="手机整页" />
+            <figcaption><b>手机整页</b>：390 宽无横向滚动，特写卡纵向排列</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><h2>3 · 手机点按：圆点 → 标签 → 详情</h2><span>Touch Flow</span></div>
+        <div class="grid">
+          <figure>
+            <img src="states/scene-390-peek.png" alt="手机点一下圆点" />
+            <figcaption><b>第一下</b>：圆点展开标签（英文 + 当前含义 + 点击进入），不跳页</figcaption>
+          </figure>
+          <figure>
+            <img src="states/word-390.png" alt="手机详情页" />
+            <figcaption><b>第二下</b>：进入 /words/ring 教学卡，手机版单列</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><h2>4 · 插画单词墙</h2><span>Word Wall</span></div>
+        <div class="grid">
+          <figure>
+            <img src="states/wall-1440.png" alt="单词墙 1440" />
+            <figcaption><b>电脑 4 列</b>：4×3 图集自动切 12 格，每卡有插画/英文/音标/发音/双义/状态</figcaption>
+          </figure>
+          <figure>
+            <img src="states/wall-768.png" alt="单词墙 768" />
+            <figcaption><b>平板 3 列</b>（768 宽）</figcaption>
+          </figure>
+          <figure>
+            <img src="states/wall-390.png" alt="单词墙 390" />
+            <figcaption><b>手机 2 列</b>（390 宽），无横向滚动</figcaption>
+          </figure>
+          <figure>
+            <img src="states/wall-zoom.png" alt="单词墙局部放大" />
+            <figcaption><b>局部放大</b>：12 格背景位置各不相同（0/33/66/100% × 0/50/100%）</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><h2>5 · 单词教学卡</h2><span>Detail Card</span></div>
+        <div class="grid">
+          <figure>
+            <img src="states/word-1440.png" alt="单词详情 1440" />
+            <figcaption><b>ring 详情</b>：音标 UK/US、收藏、加入复习、两层意思各带例句朗读、联想、搭配、造句、分享</figcaption>
+          </figure>
+          <figure>
+            <img src="states/word-masked.png" alt="遮罩状态" />
+            <figcaption><b>遮罩</b>：中文英文一起盖住，点一下揭晓（自我测试）</figcaption>
+          </figure>
+        </div>
+        <p class="note">遮罩、造句自动保存、收藏、复习、上一个/下一个都在实测脚本里点过；造句会写进 localStorage，刷新后仍在。</p>
+      </section>
+
+      <section>
+        <div class="sec-head"><h2>6 · 真实导出的两张图</h2><span>Export</span></div>
+        <div class="grid">
+          <figure>
+            <img src="exports/poster.png" alt="单张海报" />
+            <figcaption><b>单张 3:4 · 1200×1600</b>：词/音标/双义/例句全部在图内，无裁切、无乱码</figcaption>
+          </figure>
+          <figure>
+            <img src="exports/wall.png" alt="整套图卡墙" />
+            <figcaption><b>整套图卡墙 · 2562×2672</b>：4×3 十二张，图内文字清晰可读</figcaption>
+          </figure>
+        </div>
+        <p class="note">两张都是从页面按钮真实下载下来的 PNG，不是另画的示例图。造句默认不进导出，勾选后才加。</p>
+      </section>
+    </div>
+  </body>
+</html>
